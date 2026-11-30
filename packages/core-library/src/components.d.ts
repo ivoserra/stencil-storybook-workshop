@@ -131,6 +131,17 @@ export namespace Components {
          */
         "open": boolean;
     }
+    interface UiTab {
+        "label"?: string;
+        "value"?: string;
+    }
+    interface UiTabContext {
+        "value"?: string;
+    }
+    interface UiTabList {
+    }
+    interface UiTabPanel {
+    }
     interface UiTooltip {
         "content"?: string;
         /**
@@ -160,6 +171,10 @@ export interface UiMenuCustomEvent<T> extends CustomEvent<T> {
 export interface UiModalCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUiModalElement;
+}
+export interface UiTabCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUiTabElement;
 }
 declare global {
     interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
@@ -236,6 +251,41 @@ declare global {
         prototype: HTMLUiSidebarElement;
         new (): HTMLUiSidebarElement;
     };
+    interface HTMLUiTabElementEventMap {
+        "tabChange": { value: string };
+    }
+    interface HTMLUiTabElement extends Components.UiTab, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUiTabElementEventMap>(type: K, listener: (this: HTMLUiTabElement, ev: UiTabCustomEvent<HTMLUiTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUiTabElementEventMap>(type: K, listener: (this: HTMLUiTabElement, ev: UiTabCustomEvent<HTMLUiTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUiTabElement: {
+        prototype: HTMLUiTabElement;
+        new (): HTMLUiTabElement;
+    };
+    interface HTMLUiTabContextElement extends Components.UiTabContext, HTMLStencilElement {
+    }
+    var HTMLUiTabContextElement: {
+        prototype: HTMLUiTabContextElement;
+        new (): HTMLUiTabContextElement;
+    };
+    interface HTMLUiTabListElement extends Components.UiTabList, HTMLStencilElement {
+    }
+    var HTMLUiTabListElement: {
+        prototype: HTMLUiTabListElement;
+        new (): HTMLUiTabListElement;
+    };
+    interface HTMLUiTabPanelElement extends Components.UiTabPanel, HTMLStencilElement {
+    }
+    var HTMLUiTabPanelElement: {
+        prototype: HTMLUiTabPanelElement;
+        new (): HTMLUiTabPanelElement;
+    };
     interface HTMLUiTooltipElement extends Components.UiTooltip, HTMLStencilElement {
     }
     var HTMLUiTooltipElement: {
@@ -267,6 +317,10 @@ declare global {
         "ui-menu": HTMLUiMenuElement;
         "ui-modal": HTMLUiModalElement;
         "ui-sidebar": HTMLUiSidebarElement;
+        "ui-tab": HTMLUiTabElement;
+        "ui-tab-context": HTMLUiTabContextElement;
+        "ui-tab-list": HTMLUiTabListElement;
+        "ui-tab-panel": HTMLUiTabPanelElement;
         "ui-tooltip": HTMLUiTooltipElement;
         "ui-typography": HTMLUiTypographyElement;
         "ui-xstack": HTMLUiXstackElement;
@@ -397,6 +451,18 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
     }
+    interface UiTab {
+        "label"?: string;
+        "onTabChange"?: (event: UiTabCustomEvent<{ value: string }>) => void;
+        "value"?: string;
+    }
+    interface UiTabContext {
+        "value"?: string;
+    }
+    interface UiTabList {
+    }
+    interface UiTabPanel {
+    }
     interface UiTooltip {
         "content"?: string;
         /**
@@ -452,6 +518,13 @@ declare namespace LocalJSX {
     interface UiSidebarAttributes {
         "open": boolean;
     }
+    interface UiTabAttributes {
+        "value": string;
+        "label": string;
+    }
+    interface UiTabContextAttributes {
+        "value": string;
+    }
     interface UiTooltipAttributes {
         "content": string;
         "placement": 'top' | 'bottom' | 'left' | 'right';
@@ -467,6 +540,10 @@ declare namespace LocalJSX {
         "ui-menu": Omit<UiMenu, keyof UiMenuAttributes> & { [K in keyof UiMenu & keyof UiMenuAttributes]?: UiMenu[K] } & { [K in keyof UiMenu & keyof UiMenuAttributes as `attr:${K}`]?: UiMenuAttributes[K] } & { [K in keyof UiMenu & keyof UiMenuAttributes as `prop:${K}`]?: UiMenu[K] };
         "ui-modal": Omit<UiModal, keyof UiModalAttributes> & { [K in keyof UiModal & keyof UiModalAttributes]?: UiModal[K] } & { [K in keyof UiModal & keyof UiModalAttributes as `attr:${K}`]?: UiModalAttributes[K] } & { [K in keyof UiModal & keyof UiModalAttributes as `prop:${K}`]?: UiModal[K] };
         "ui-sidebar": Omit<UiSidebar, keyof UiSidebarAttributes> & { [K in keyof UiSidebar & keyof UiSidebarAttributes]?: UiSidebar[K] } & { [K in keyof UiSidebar & keyof UiSidebarAttributes as `attr:${K}`]?: UiSidebarAttributes[K] } & { [K in keyof UiSidebar & keyof UiSidebarAttributes as `prop:${K}`]?: UiSidebar[K] };
+        "ui-tab": Omit<UiTab, keyof UiTabAttributes> & { [K in keyof UiTab & keyof UiTabAttributes]?: UiTab[K] } & { [K in keyof UiTab & keyof UiTabAttributes as `attr:${K}`]?: UiTabAttributes[K] } & { [K in keyof UiTab & keyof UiTabAttributes as `prop:${K}`]?: UiTab[K] };
+        "ui-tab-context": Omit<UiTabContext, keyof UiTabContextAttributes> & { [K in keyof UiTabContext & keyof UiTabContextAttributes]?: UiTabContext[K] } & { [K in keyof UiTabContext & keyof UiTabContextAttributes as `attr:${K}`]?: UiTabContextAttributes[K] } & { [K in keyof UiTabContext & keyof UiTabContextAttributes as `prop:${K}`]?: UiTabContext[K] };
+        "ui-tab-list": UiTabList;
+        "ui-tab-panel": UiTabPanel;
         "ui-tooltip": Omit<UiTooltip, keyof UiTooltipAttributes> & { [K in keyof UiTooltip & keyof UiTooltipAttributes]?: UiTooltip[K] } & { [K in keyof UiTooltip & keyof UiTooltipAttributes as `attr:${K}`]?: UiTooltipAttributes[K] } & { [K in keyof UiTooltip & keyof UiTooltipAttributes as `prop:${K}`]?: UiTooltip[K] };
         "ui-typography": Omit<UiTypography, keyof UiTypographyAttributes> & { [K in keyof UiTypography & keyof UiTypographyAttributes]?: UiTypography[K] } & { [K in keyof UiTypography & keyof UiTypographyAttributes as `attr:${K}`]?: UiTypographyAttributes[K] } & { [K in keyof UiTypography & keyof UiTypographyAttributes as `prop:${K}`]?: UiTypography[K] };
         "ui-xstack": UiXstack;
@@ -487,6 +564,10 @@ declare module "@stencil/core" {
              * It supports toggling open/closed state and displaying a list of items.
              */
             "ui-sidebar": LocalJSX.IntrinsicElements["ui-sidebar"] & JSXBase.HTMLAttributes<HTMLUiSidebarElement>;
+            "ui-tab": LocalJSX.IntrinsicElements["ui-tab"] & JSXBase.HTMLAttributes<HTMLUiTabElement>;
+            "ui-tab-context": LocalJSX.IntrinsicElements["ui-tab-context"] & JSXBase.HTMLAttributes<HTMLUiTabContextElement>;
+            "ui-tab-list": LocalJSX.IntrinsicElements["ui-tab-list"] & JSXBase.HTMLAttributes<HTMLUiTabListElement>;
+            "ui-tab-panel": LocalJSX.IntrinsicElements["ui-tab-panel"] & JSXBase.HTMLAttributes<HTMLUiTabPanelElement>;
             "ui-tooltip": LocalJSX.IntrinsicElements["ui-tooltip"] & JSXBase.HTMLAttributes<HTMLUiTooltipElement>;
             "ui-typography": LocalJSX.IntrinsicElements["ui-typography"] & JSXBase.HTMLAttributes<HTMLUiTypographyElement>;
             "ui-xstack": LocalJSX.IntrinsicElements["ui-xstack"] & JSXBase.HTMLAttributes<HTMLUiXstackElement>;
