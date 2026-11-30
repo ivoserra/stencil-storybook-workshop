@@ -51,10 +51,46 @@ export const UiMenu: StencilVueComponent<JSX.UiMenu> = /*@__PURE__*/ defineConta
 ]);
 
 
+export const UiModal: StencilVueComponent<JSX.UiModal> = /*@__PURE__*/ defineContainer<JSX.UiModal>('ui-modal', undefined, [
+  'open',
+  'headerTitle',
+  'width',
+  'height',
+  'closable',
+  'outsideClick',
+  'hasFooter',
+  'close',
+  'openChange'
+], [
+  'close',
+  'openChange'
+]);
+
+
 export const UiSidebar: StencilVueComponent<JSX.UiSidebar> = /*@__PURE__*/ defineContainer<JSX.UiSidebar>('ui-sidebar', undefined, [
   'open',
   'items'
 ]);
+
+
+export const UiTab: StencilVueComponent<JSX.UiTab> = /*@__PURE__*/ defineContainer<JSX.UiTab>('ui-tab', undefined, [
+  'value',
+  'label',
+  'tabChange'
+], [
+  'tabChange'
+]);
+
+
+export const UiTabContext: StencilVueComponent<JSX.UiTabContext> = /*@__PURE__*/ defineContainer<JSX.UiTabContext>('ui-tab-context', undefined, [
+  'value'
+]);
+
+
+export const UiTabList: StencilVueComponent<JSX.UiTabList> = /*@__PURE__*/ defineContainer<JSX.UiTabList>('ui-tab-list', undefined);
+
+
+export const UiTabPanel: StencilVueComponent<JSX.UiTabPanel> = /*@__PURE__*/ defineContainer<JSX.UiTabPanel>('ui-tab-panel', undefined);
 
 
 export const UiTooltip: StencilVueComponent<JSX.UiTooltip> = /*@__PURE__*/ defineContainer<JSX.UiTooltip>('ui-tooltip', undefined, [
