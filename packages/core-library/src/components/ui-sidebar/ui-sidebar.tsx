@@ -29,7 +29,7 @@ export class UISidebar {
     return (
       <li role="menuitem" class={{ active: item.active ?? false }}>
         <button onClick={item.onClick}>
-          {item.icon && <span> -- </span>}
+          {item.icon && <ui-icon name={item?.icon} />}
           {this.open && item.label}
         </button>
       </li>

@@ -22,12 +22,15 @@ It supports toggling open/closed state and displaying a list of items.
 
 ### Depends on
 
+- [ui-icon](../ui-icon)
 - [ui-button](../ui-button)
 
 ### Graph
 ```mermaid
 graph TD;
+  ui-sidebar --> ui-icon
   ui-sidebar --> ui-button
+  ui-button --> ui-icon
   style ui-sidebar fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

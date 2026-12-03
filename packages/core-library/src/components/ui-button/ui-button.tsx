@@ -1,4 +1,5 @@
 import { Component, Prop, Event, EventEmitter, h } from '@stencil/core';
+import { UIIcon } from '../ui-icon/ui-icon';
 
 @Component({
   tag: 'ui-button',
@@ -18,7 +19,7 @@ export class UIButton {
 
   // Content
   @Prop() label?: string;
-  @Prop() icon: string = '';
+  @Prop() iconName?: UIIcon['name'];
   @Prop() iconPosition: 'left' | 'right' = 'left';
 
   // ARIA
@@ -68,11 +69,11 @@ export class UIButton {
 
         {/* <ui-icon name={this.icon} aria-hidden="true" /> */}
 
-        {!this.loading && this.icon && this.iconPosition === 'left' && <span>icons</span>}
+        {!this.loading && this.iconName && this.iconPosition === 'left' && <ui-icon name={this.iconName} />}
 
         {this.label && <span class="ui-button__label">{this.label}</span>}
 
-        {!this.loading && this.icon && this.iconPosition === 'right' && <span>icon</span>}
+        {!this.loading && this.iconName && this.iconPosition === 'right' && <ui-icon name={this.iconName} />}
 
         <slot />
       </button>

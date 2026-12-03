@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T16:41:55",
+  "timestamp": "2026-12-03T18:04:17",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.3",
@@ -250,30 +250,84 @@
           "setter": false
         },
         {
-          "name": "icon",
-          "type": "string",
+          "name": "iconName",
+          "type": "\"add\" | \"arrow-left\" | \"arrow-right\" | \"close\" | \"delete\" | \"edit\" | \"menu\" | \"minus\" | \"next-double-arrow\" | \"notification\" | \"previous-double-arrow\" | \"search\" | \"settings\" | \"user\"",
           "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
+            "original": "UIIcon['name']",
+            "resolved": "\"add\" | \"arrow-left\" | \"arrow-right\" | \"close\" | \"delete\" | \"edit\" | \"menu\" | \"minus\" | \"next-double-arrow\" | \"notification\" | \"previous-double-arrow\" | \"search\" | \"settings\" | \"user\"",
+            "references": {
+              "UIIcon": {
+                "location": "import",
+                "path": "../ui-icon/ui-icon",
+                "id": "src/components/ui-icon/ui-icon.tsx::UIIcon",
+                "referenceLocation": "UIIcon"
+              }
+            }
           },
           "mutable": false,
-          "attr": "icon",
+          "attr": "icon-name",
           "reflectToAttr": false,
           "docs": "",
-          "docsTags": [
-            {
-              "name": "default",
-              "text": "''"
-            }
-          ],
-          "default": "''",
+          "docsTags": [],
           "values": [
             {
+              "value": "add",
+              "type": "string"
+            },
+            {
+              "value": "arrow-left",
+              "type": "string"
+            },
+            {
+              "value": "arrow-right",
+              "type": "string"
+            },
+            {
+              "value": "close",
+              "type": "string"
+            },
+            {
+              "value": "delete",
+              "type": "string"
+            },
+            {
+              "value": "edit",
+              "type": "string"
+            },
+            {
+              "value": "menu",
+              "type": "string"
+            },
+            {
+              "value": "minus",
+              "type": "string"
+            },
+            {
+              "value": "next-double-arrow",
+              "type": "string"
+            },
+            {
+              "value": "notification",
+              "type": "string"
+            },
+            {
+              "value": "previous-double-arrow",
+              "type": "string"
+            },
+            {
+              "value": "search",
+              "type": "string"
+            },
+            {
+              "value": "settings",
+              "type": "string"
+            },
+            {
+              "value": "user",
               "type": "string"
             }
           ],
-          "optional": false,
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -519,8 +573,13 @@
         "ui-sidebar",
         "ui-table"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "ui-icon"
+      ],
       "dependencyGraph": {
+        "ui-button": [
+          "ui-icon"
+        ],
         "ui-sidebar": [
           "ui-button"
         ],
@@ -830,9 +889,19 @@
       "slots": [],
       "parts": [],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "ui-button",
+        "ui-sidebar"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "ui-button": [
+          "ui-icon"
+        ],
+        "ui-sidebar": [
+          "ui-icon"
+        ]
+      }
     },
     {
       "filePath": "src/components/ui-input/ui-input.tsx",
@@ -1769,11 +1838,16 @@
       "states": [],
       "dependents": [],
       "dependencies": [
+        "ui-icon",
         "ui-button"
       ],
       "dependencyGraph": {
         "ui-sidebar": [
+          "ui-icon",
           "ui-button"
+        ],
+        "ui-button": [
+          "ui-icon"
         ]
       }
     },
@@ -2213,6 +2287,9 @@
           "ui-button",
           "ui-select",
           "ui-input"
+        ],
+        "ui-button": [
+          "ui-icon"
         ]
       }
     },
@@ -2701,9 +2778,14 @@
   ],
   "typeLibrary": {
     "src/components/ui-icon/icons.ts::IconName": {
-      "declaration": "\"menu\" | \"search\" | \"user\" | \"settings\" | \"notification\" | \"add\" | \"minus\" | \"edit\" | \"delete\" | \"arrow-left\" | \"arrow-right\" | \"next-double-arrow\" | \"previous-double-arrow\" | \"close\"",
+      "declaration": "\"search\" | \"user\" | \"settings\" | \"notification\" | \"add\" | \"minus\" | \"edit\" | \"delete\" | \"arrow-left\" | \"arrow-right\" | \"menu\" | \"next-double-arrow\" | \"previous-double-arrow\" | \"close\"",
       "docstring": "",
       "path": "src/components/ui-icon/icons.ts"
+    },
+    "src/components/ui-icon/ui-icon.tsx::UIIcon": {
+      "declaration": "@Component({\n  tag: 'ui-icon',\n  styleUrl: 'ui-icon.scss',\n  shadow: true,\n})\nexport class UIIcon {\n  /**\n   * The name of the icon to render.\n   */\n  @Prop() name!: IconName;\n\n  render() {\n    if (!this.name || !icons[this.name]) return null;\n\n    return (\n      <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\">\n        <path d={icons[this.name]}></path>\n      </svg>\n    );\n  }\n}",
+      "docstring": "`ui-icon` is a component for rendering icons.\nIt supports various icon names defined in the icons object.",
+      "path": "src/components/ui-icon/ui-icon.tsx"
     },
     "src/components/ui-menu/ui-menu.types.ts::UIMenuItem": {
       "declaration": "export interface UIMenuItem {\n  label: string;\n  id?: string;\n  icon?: string;\n  onClick?: (event: MouseEvent) => void;\n}",
@@ -2711,7 +2793,7 @@
       "path": "src/components/ui-menu/ui-menu.types.ts"
     },
     "src/components/ui-sidebar/ui-sidebar.types.ts::UISidebarItem": {
-      "declaration": "export interface UISidebarItem {\n  label: string;\n  icon?: string;\n  active?: boolean;\n  disabled?: boolean;\n  onClick?: () => void;\n}",
+      "declaration": "export interface UISidebarItem {\n  label: string;\n  icon?: IconName;\n  active?: boolean;\n  disabled?: boolean;\n  onClick?: () => void;\n}",
       "docstring": "",
       "path": "src/components/ui-sidebar/ui-sidebar.types.ts"
     },

@@ -5,10 +5,12 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { UIIcon } from "./components/ui-icon/ui-icon";
 import { IconName } from "./components/ui-icon/icons";
 import { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 import { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
 import { UITableColumn, UITableRow } from "./components/ui-table/ui-table.types";
+export { UIIcon } from "./components/ui-icon/ui-icon";
 export { IconName } from "./components/ui-icon/icons";
 export { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 export { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
@@ -38,10 +40,7 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
-        /**
-          * @default ''
-         */
-        "icon": string;
+        "iconName"?: UIIcon['name'];
         /**
           * @default 'left'
          */
@@ -606,10 +605,7 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
-        /**
-          * @default ''
-         */
-        "icon"?: string;
+        "iconName"?: UIIcon['name'];
         /**
           * @default 'left'
          */
@@ -921,7 +917,7 @@ declare namespace LocalJSX {
         "loading": boolean;
         "active": boolean;
         "label": string;
-        "icon": string;
+        "iconName": UIIcon['name'];
         "iconPosition": 'left' | 'right';
         "ariaLabel": string;
         "ariaDescribedBy": string;

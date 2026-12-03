@@ -38,6 +38,7 @@ graph TD;
   ui-table --> ui-button
   ui-table --> ui-select
   ui-table --> ui-input
+  ui-button --> ui-icon
   style ui-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

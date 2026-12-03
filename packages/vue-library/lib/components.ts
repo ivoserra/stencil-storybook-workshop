@@ -17,7 +17,7 @@ export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineC
   'loading',
   'active',
   'label',
-  'icon',
+  'iconName',
   'iconPosition',
   'ariaLabel',
   'ariaDescribedBy',
