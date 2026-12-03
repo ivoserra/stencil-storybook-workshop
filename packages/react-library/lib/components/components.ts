@@ -72,7 +72,7 @@ export const UiFieldsetOption: StencilReactComponent<UiFieldsetOptionElement, Ui
 
 export type UiIconEvents = NonNullable<unknown>;
 
-export const UiIcon: StencilReactComponent<UiIconElement, UiIconEvents, Components.UiIcon> = /*@__PURE__*/ createComponent<UiIconElement, UiIconEvents, Components.UiIcon>({
+export const UiIcon: StencilReactComponent<UiIconElement, UiIconEvents, Components.UiIcon, 'name'> = /*@__PURE__*/ createComponent<UiIconElement, UiIconEvents, Components.UiIcon, 'name'>({
     tagName: 'ui-icon',
     elementClass: UiIconElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.

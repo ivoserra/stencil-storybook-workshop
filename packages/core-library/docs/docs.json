@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T15:21:27",
+  "timestamp": "2026-12-03T16:41:55",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.3",
@@ -735,20 +735,99 @@
       "encapsulation": "shadow",
       "tag": "ui-icon",
       "readme": "# ui-icon\n\n\n",
-      "docs": "",
+      "docs": "`ui-icon` is a component for rendering icons.\nIt supports various icon names defined in the icons object.",
       "docsTags": [],
       "usage": {},
-      "props": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "\"add\" | \"arrow-left\" | \"arrow-right\" | \"close\" | \"delete\" | \"edit\" | \"menu\" | \"minus\" | \"next-double-arrow\" | \"notification\" | \"previous-double-arrow\" | \"search\" | \"settings\" | \"user\"",
+          "complexType": {
+            "original": "IconName",
+            "resolved": "\"add\" | \"arrow-left\" | \"arrow-right\" | \"close\" | \"delete\" | \"edit\" | \"menu\" | \"minus\" | \"next-double-arrow\" | \"notification\" | \"previous-double-arrow\" | \"search\" | \"settings\" | \"user\"",
+            "references": {
+              "IconName": {
+                "location": "import",
+                "path": "./icons",
+                "id": "src/components/ui-icon/icons.ts::IconName",
+                "referenceLocation": "IconName"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "The name of the icon to render.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "add",
+              "type": "string"
+            },
+            {
+              "value": "arrow-left",
+              "type": "string"
+            },
+            {
+              "value": "arrow-right",
+              "type": "string"
+            },
+            {
+              "value": "close",
+              "type": "string"
+            },
+            {
+              "value": "delete",
+              "type": "string"
+            },
+            {
+              "value": "edit",
+              "type": "string"
+            },
+            {
+              "value": "menu",
+              "type": "string"
+            },
+            {
+              "value": "minus",
+              "type": "string"
+            },
+            {
+              "value": "next-double-arrow",
+              "type": "string"
+            },
+            {
+              "value": "notification",
+              "type": "string"
+            },
+            {
+              "value": "previous-double-arrow",
+              "type": "string"
+            },
+            {
+              "value": "search",
+              "type": "string"
+            },
+            {
+              "value": "settings",
+              "type": "string"
+            },
+            {
+              "value": "user",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true,
+          "getter": false,
+          "setter": false
+        }
+      ],
       "methods": [],
       "events": [],
       "listeners": [],
       "styles": [],
-      "slots": [
-        {
-          "name": "",
-          "docs": "The default slot"
-        }
-      ],
+      "slots": [],
       "parts": [],
       "states": [],
       "dependents": [],
@@ -2621,6 +2700,11 @@
     }
   ],
   "typeLibrary": {
+    "src/components/ui-icon/icons.ts::IconName": {
+      "declaration": "\"menu\" | \"search\" | \"user\" | \"settings\" | \"notification\" | \"add\" | \"minus\" | \"edit\" | \"delete\" | \"arrow-left\" | \"arrow-right\" | \"next-double-arrow\" | \"previous-double-arrow\" | \"close\"",
+      "docstring": "",
+      "path": "src/components/ui-icon/icons.ts"
+    },
     "src/components/ui-menu/ui-menu.types.ts::UIMenuItem": {
       "declaration": "export interface UIMenuItem {\n  label: string;\n  id?: string;\n  icon?: string;\n  onClick?: (event: MouseEvent) => void;\n}",
       "docstring": "",

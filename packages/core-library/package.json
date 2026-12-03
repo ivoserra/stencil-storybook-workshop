@@ -53,6 +53,7 @@
     "@stencil/react-output-target": "^1.8.1",
     "@stencil/vitest": "^1.8.3",
     "@stencil/vue-output-target": "^0.15.0",
+    "@storybook/addon-a11y": "^11.0.2",
     "@storybook/html-vite": "^11.0.1",
     "@storybook/web-components": "^11.0.1",
     "@storybook/web-components-vite": "^11.0.1",

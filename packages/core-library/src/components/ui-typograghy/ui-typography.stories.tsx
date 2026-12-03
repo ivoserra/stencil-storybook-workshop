@@ -1,8 +1,7 @@
 import { Meta, StoryObj } from '@storybook/web-components-vite';
 import { UITypography } from './ui-typography';
 
-
-type UITypographyComponent = UITypography & {children?: string}
+type UITypographyComponent = UITypography & { children?: string };
 
 const meta: Meta<UITypographyComponent> = {
   title: 'Components / Typography',
@@ -29,6 +28,21 @@ export const TypographyStory: Story = {
   name: 'Typography',
   args: {
     variant: 'h1',
-    children: 'Heading 1'
+    children: 'Heading 1',
   },
-}
+/*   parameters: {
+    docs: {
+      source: {
+        code: `
+        for react:
+          <ui-typography variant="h1">
+            Hello World
+          </ui-typography>
+
+        for Angular:
+
+        `,
+      },
+    },
+  }, */
+};

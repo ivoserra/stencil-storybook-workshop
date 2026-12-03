@@ -9,6 +9,8 @@ import {
 import * as UITypography from './ui-typography.stories';
 import README from './readme.md?raw';
 
+import {TypographyShowcase } from '../../../.storybook/blocks/TypographyShowcase';
+
 <Meta of={UITypography} />
 
 # Typography
@@ -20,3 +22,15 @@ import README from './readme.md?raw';
 <Canvas of={UITypography.TypographyStory} />
 
 <Controls of={UITypography.TypographyStory} />
+
+## Usage
+
+Use the typography component like this:
+
+```html
+<ui-typography variant="h1">
+  Hello World
+</ui-typography>
+```
+
+<TypographyShowcase/>

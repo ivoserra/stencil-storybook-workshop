@@ -5,9 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { IconName } from "./components/ui-icon/icons";
 import { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 import { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
 import { UITableColumn, UITableRow } from "./components/ui-table/ui-table.types";
+export { IconName } from "./components/ui-icon/icons";
 export { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 export { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
 export { UITableColumn, UITableRow } from "./components/ui-table/ui-table.types";
@@ -96,7 +98,15 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * `ui-icon` is a component for rendering icons.
+     * It supports various icon names defined in the icons object.
+     */
     interface UiIcon {
+        /**
+          * The name of the icon to render.
+         */
+        "name": IconName;
     }
     interface UiInput {
         /**
@@ -386,6 +396,10 @@ declare global {
         prototype: HTMLUiFieldsetOptionElement;
         new (): HTMLUiFieldsetOptionElement;
     };
+    /**
+     * `ui-icon` is a component for rendering icons.
+     * It supports various icon names defined in the icons object.
+     */
     interface HTMLUiIconElement extends Components.UiIcon, HTMLStencilElement {
     }
     var HTMLUiIconElement: {
@@ -653,7 +667,15 @@ declare namespace LocalJSX {
          */
         "value": string;
     }
+    /**
+     * `ui-icon` is a component for rendering icons.
+     * It supports various icon names defined in the icons object.
+     */
     interface UiIcon {
+        /**
+          * The name of the icon to render.
+         */
+        "name": IconName;
     }
     interface UiInput {
         /**
@@ -916,6 +938,9 @@ declare namespace LocalJSX {
         "checked": boolean;
         "required": boolean;
     }
+    interface UiIconAttributes {
+        "name": IconName;
+    }
     interface UiInputAttributes {
         "fieldId": string;
         "name": string;
@@ -990,7 +1015,7 @@ declare namespace LocalJSX {
         "ui-button": Omit<UiButton, keyof UiButtonAttributes> & { [K in keyof UiButton & keyof UiButtonAttributes]?: UiButton[K] } & { [K in keyof UiButton & keyof UiButtonAttributes as `attr:${K}`]?: UiButtonAttributes[K] } & { [K in keyof UiButton & keyof UiButtonAttributes as `prop:${K}`]?: UiButton[K] };
         "ui-fieldset": UiFieldset;
         "ui-fieldset-option": Omit<UiFieldsetOption, keyof UiFieldsetOptionAttributes> & { [K in keyof UiFieldsetOption & keyof UiFieldsetOptionAttributes]?: UiFieldsetOption[K] } & { [K in keyof UiFieldsetOption & keyof UiFieldsetOptionAttributes as `attr:${K}`]?: UiFieldsetOptionAttributes[K] } & { [K in keyof UiFieldsetOption & keyof UiFieldsetOptionAttributes as `prop:${K}`]?: UiFieldsetOption[K] } & OneOf<"name", UiFieldsetOption["name"], UiFieldsetOptionAttributes["name"]> & OneOf<"value", UiFieldsetOption["value"], UiFieldsetOptionAttributes["value"]> & OneOf<"label", UiFieldsetOption["label"], UiFieldsetOptionAttributes["label"]>;
-        "ui-icon": UiIcon;
+        "ui-icon": Omit<UiIcon, keyof UiIconAttributes> & { [K in keyof UiIcon & keyof UiIconAttributes]?: UiIcon[K] } & { [K in keyof UiIcon & keyof UiIconAttributes as `attr:${K}`]?: UiIconAttributes[K] } & { [K in keyof UiIcon & keyof UiIconAttributes as `prop:${K}`]?: UiIcon[K] } & OneOf<"name", UiIcon["name"], UiIconAttributes["name"]>;
         "ui-input": Omit<UiInput, keyof UiInputAttributes> & { [K in keyof UiInput & keyof UiInputAttributes]?: UiInput[K] } & { [K in keyof UiInput & keyof UiInputAttributes as `attr:${K}`]?: UiInputAttributes[K] } & { [K in keyof UiInput & keyof UiInputAttributes as `prop:${K}`]?: UiInput[K] };
         "ui-label": Omit<UiLabel, keyof UiLabelAttributes> & { [K in keyof UiLabel & keyof UiLabelAttributes]?: UiLabel[K] } & { [K in keyof UiLabel & keyof UiLabelAttributes as `attr:${K}`]?: UiLabelAttributes[K] } & { [K in keyof UiLabel & keyof UiLabelAttributes as `prop:${K}`]?: UiLabel[K] };
         "ui-menu": Omit<UiMenu, keyof UiMenuAttributes> & { [K in keyof UiMenu & keyof UiMenuAttributes]?: UiMenu[K] } & { [K in keyof UiMenu & keyof UiMenuAttributes as `attr:${K}`]?: UiMenuAttributes[K] } & { [K in keyof UiMenu & keyof UiMenuAttributes as `prop:${K}`]?: UiMenu[K] };
@@ -1024,6 +1049,10 @@ declare module "@stencil/core" {
              * It can be used to create radio buttons or checkboxes with labels.
              */
             "ui-fieldset-option": LocalJSX.IntrinsicElements["ui-fieldset-option"] & JSXBase.HTMLAttributes<HTMLUiFieldsetOptionElement>;
+            /**
+             * `ui-icon` is a component for rendering icons.
+             * It supports various icon names defined in the icons object.
+             */
             "ui-icon": LocalJSX.IntrinsicElements["ui-icon"] & JSXBase.HTMLAttributes<HTMLUiIconElement>;
             "ui-input": LocalJSX.IntrinsicElements["ui-input"] & JSXBase.HTMLAttributes<HTMLUiInputElement>;
             /**

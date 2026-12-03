@@ -1,3 +1,10 @@
 :host {
-  display: block;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+
+  svg {
+    height: inherit;
+    width: inherit;
+  }
 }

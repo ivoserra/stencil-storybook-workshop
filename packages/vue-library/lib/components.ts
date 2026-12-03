@@ -44,7 +44,9 @@ export const UiFieldsetOption: StencilVueComponent<JSX.UiFieldsetOption> = /*@__
 ]);
 
 
-export const UiIcon: StencilVueComponent<JSX.UiIcon> = /*@__PURE__*/ defineContainer<JSX.UiIcon>('ui-icon', undefined);
+export const UiIcon: StencilVueComponent<JSX.UiIcon> = /*@__PURE__*/ defineContainer<JSX.UiIcon>('ui-icon', undefined, [
+  'name'
+]);
 
 
 export const UiInput: StencilVueComponent<JSX.UiInput> = /*@__PURE__*/ defineContainer<JSX.UiInput>('ui-input', undefined, [
