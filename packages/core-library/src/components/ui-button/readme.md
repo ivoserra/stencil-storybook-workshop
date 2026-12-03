@@ -40,6 +40,21 @@
 |      | The default slot |
 
 
+## Dependencies
+
+### Used by
+
+ - [ui-sidebar](../ui-sidebar)
+ - [ui-table](../ui-table)
+
+### Graph
+```mermaid
+graph TD;
+  ui-sidebar --> ui-button
+  ui-table --> ui-button
+  style ui-button fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

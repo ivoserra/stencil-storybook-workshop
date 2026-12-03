@@ -1,0 +1,22 @@
+
+import {
+  Meta,
+  Canvas,
+  Controls,
+  Markdown,
+} from '@storybook/addon-docs/blocks';
+
+import * as UITypography from './ui-typography.stories';
+import README from './readme.md?raw';
+
+<Meta of={UITypography} />
+
+# Typography
+
+<Markdown>{README}</Markdown>
+
+## Examples & Controls
+
+<Canvas of={UITypography.TypographyStory} />
+
+<Controls of={UITypography.TypographyStory} />

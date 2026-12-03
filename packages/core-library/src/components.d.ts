@@ -7,23 +7,11 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 import { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
+import { UITableColumn, UITableRow } from "./components/ui-table/ui-table.types";
 export { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 export { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
+export { UITableColumn, UITableRow } from "./components/ui-table/ui-table.types";
 export namespace Components {
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
-    }
     interface UiButton {
         /**
           * @default false
@@ -74,7 +62,95 @@ export namespace Components {
          */
         "variant": 'primary' | 'secondary' | 'danger' | 'ghost';
     }
+    /**
+     * `ui-fieldset` is a component for rendering a fieldset element.
+     * It can be used to group related form controls.
+     */
+    interface UiFieldset {
+    }
+    /**
+     * `ui-fieldset-option` is a component for rendering options within a fieldset.
+     * It can be used to create radio buttons or checkboxes with labels.
+     */
+    interface UiFieldsetOption {
+        /**
+          * Whether the input is checked by default.
+         */
+        "checked"?: boolean;
+        /**
+          * The label text for the input.
+         */
+        "label": string;
+        /**
+          * The name of the input, used to group radio buttons.
+         */
+        "name": string;
+        "required"?: boolean;
+        /**
+          * The type of input, either 'radio' or 'checkbox'. Defaults to 'radio'.
+          * @default 'radio'
+         */
+        "type"?: 'radio' | 'checkbox';
+        /**
+          * The value of the input, which is submitted with the form.
+         */
+        "value": string;
+    }
     interface UiIcon {
+    }
+    interface UiInput {
+        /**
+          * Autocomplete attribute for the input field
+         */
+        "autocomplete"?: string;
+        /**
+          * If the input is disabled
+         */
+        "disabled"?: boolean;
+        /**
+          * The ID of the input field
+         */
+        "fieldId"?: string;
+        /**
+          * The name of the input field
+         */
+        "name"?: string;
+        /**
+          * Placeholder text for the input field
+         */
+        "placeholder"?: string;
+        /**
+          * If the input is read-only
+         */
+        "readOnly"?: boolean;
+        /**
+          * If the input is required
+         */
+        "required"?: boolean;
+        /**
+          * The type of the input field
+          * @default 'text'
+         */
+        "type"?: HTMLInputElement['type'];
+        /**
+          * The value of the input field
+         */
+        "value"?: string;
+    }
+    /**
+     * `ui-label` is a component for rendering label elements.
+     * It can render as a paragraph, label, or legend element.
+     */
+    interface UiLabel {
+        /**
+          * The HTML element to render as. Can be 'p', 'label', or 'legend'.
+          * @default 'label'
+         */
+        "as"?: 'p' | 'label' | 'legend';
+        /**
+          * The `for` attribute for the label element. This is only applicable when `as` is 'label'.
+         */
+        "htmlFor"?: string;
     }
     interface UiMenu {
         /**
@@ -114,6 +190,20 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * `ui-select` is a component for rendering a select dropdown.
+     * It allows customization of the select element's ID and name.
+     */
+    interface UiSelect {
+        /**
+          * The ID of the select element
+         */
+        "fieldId"?: string;
+        /**
+          * The name of the select element
+         */
+        "name"?: string;
+    }
+    /**
      * `ui-sidebar` is a component for rendering a sidebar navigation.
      * It supports toggling open/closed state and displaying a list of items.
      */
@@ -141,6 +231,88 @@ export namespace Components {
     interface UiTabList {
     }
     interface UiTabPanel {
+        "value"?: string;
+    }
+    /**
+     * `ui-table` is a component for rendering a table with customizable columns and rows.
+     * It supports various cell types including text, links, buttons, inputs, and selects.
+     */
+    interface UiTable {
+        /**
+          * An array of column definitions for the table. Each column is defined by a label and an optional alignment. Alignement can be 'left', 'center', or 'right'.
+          * @default []
+         */
+        "columns": UITableColumn[];
+        /**
+          * Maximum height of the table. This can be set to a specific value like '400px' or '100%'.
+          * @default '100%'
+         */
+        "maxHeight": CSSStyleDeclaration['maxHeight'];
+        /**
+          * Optional properties to control the table's appearance. These include maxWidth, maxHeight, and overflow styles.
+          * @default '100%'
+         */
+        "maxWidth": CSSStyleDeclaration['maxWidth'];
+        /**
+          * Overflow style for the table. Can be set to 'auto', 'scroll', or 'hidden'.
+          * @default 'auto'
+         */
+        "overflow": CSSStyleDeclaration['overflow'];
+        /**
+          * An array of row data for the table. Each row is an array of cells Each cell can by a text, link, button, input & select element.
+          * @default []
+         */
+        "rows": UITableRow[];
+        /**
+          * @default false
+         */
+        "stickyHeader": boolean;
+    }
+    /**
+     * `ui-textarea` is a component for rendering a textarea element.
+     * It allows customization of the textarea's ID, name, value, and other attributes.
+     */
+    interface UiTextarea {
+        /**
+          * Whether the textarea is disabled, preventing user interaction.
+         */
+        "disabled"?: boolean;
+        /**
+          * The ID of the textarea, used for form submission and accessibility.
+         */
+        "fieldId"?: string;
+        /**
+          * Maximum number of characters allowed in the textarea.
+         */
+        "maxlength"?: number;
+        /**
+          * Minimum number of characters required in the textarea.
+         */
+        "minlength"?: number;
+        /**
+          * Additional properties for the textarea element.
+         */
+        "name"?: string;
+        /**
+          * Placeholder text displayed when the textarea is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Whether the textarea is read-only, preventing user input but allowing selection.
+         */
+        "readOnly"?: boolean;
+        /**
+          * Whether the textarea is required for form submission.
+         */
+        "required"?: boolean;
+        /**
+          * Number of rows in the textarea, controlling its height.
+         */
+        "rows"?: number;
+        /**
+          * The value of the textarea, used for form submission.
+         */
+        "value"?: string;
     }
     interface UiTooltip {
         "content"?: string;
@@ -177,12 +349,6 @@ export interface UiTabCustomEvent<T> extends CustomEvent<T> {
     target: HTMLUiTabElement;
 }
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
-    }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
-    };
     interface HTMLUiButtonElementEventMap {
         "buttonClick": MouseEvent;
     }
@@ -200,11 +366,47 @@ declare global {
         prototype: HTMLUiButtonElement;
         new (): HTMLUiButtonElement;
     };
+    /**
+     * `ui-fieldset` is a component for rendering a fieldset element.
+     * It can be used to group related form controls.
+     */
+    interface HTMLUiFieldsetElement extends Components.UiFieldset, HTMLStencilElement {
+    }
+    var HTMLUiFieldsetElement: {
+        prototype: HTMLUiFieldsetElement;
+        new (): HTMLUiFieldsetElement;
+    };
+    /**
+     * `ui-fieldset-option` is a component for rendering options within a fieldset.
+     * It can be used to create radio buttons or checkboxes with labels.
+     */
+    interface HTMLUiFieldsetOptionElement extends Components.UiFieldsetOption, HTMLStencilElement {
+    }
+    var HTMLUiFieldsetOptionElement: {
+        prototype: HTMLUiFieldsetOptionElement;
+        new (): HTMLUiFieldsetOptionElement;
+    };
     interface HTMLUiIconElement extends Components.UiIcon, HTMLStencilElement {
     }
     var HTMLUiIconElement: {
         prototype: HTMLUiIconElement;
         new (): HTMLUiIconElement;
+    };
+    interface HTMLUiInputElement extends Components.UiInput, HTMLStencilElement {
+    }
+    var HTMLUiInputElement: {
+        prototype: HTMLUiInputElement;
+        new (): HTMLUiInputElement;
+    };
+    /**
+     * `ui-label` is a component for rendering label elements.
+     * It can render as a paragraph, label, or legend element.
+     */
+    interface HTMLUiLabelElement extends Components.UiLabel, HTMLStencilElement {
+    }
+    var HTMLUiLabelElement: {
+        prototype: HTMLUiLabelElement;
+        new (): HTMLUiLabelElement;
     };
     interface HTMLUiMenuElementEventMap {
         "close": void;
@@ -240,6 +442,16 @@ declare global {
     var HTMLUiModalElement: {
         prototype: HTMLUiModalElement;
         new (): HTMLUiModalElement;
+    };
+    /**
+     * `ui-select` is a component for rendering a select dropdown.
+     * It allows customization of the select element's ID and name.
+     */
+    interface HTMLUiSelectElement extends Components.UiSelect, HTMLStencilElement {
+    }
+    var HTMLUiSelectElement: {
+        prototype: HTMLUiSelectElement;
+        new (): HTMLUiSelectElement;
     };
     /**
      * `ui-sidebar` is a component for rendering a sidebar navigation.
@@ -286,6 +498,26 @@ declare global {
         prototype: HTMLUiTabPanelElement;
         new (): HTMLUiTabPanelElement;
     };
+    /**
+     * `ui-table` is a component for rendering a table with customizable columns and rows.
+     * It supports various cell types including text, links, buttons, inputs, and selects.
+     */
+    interface HTMLUiTableElement extends Components.UiTable, HTMLStencilElement {
+    }
+    var HTMLUiTableElement: {
+        prototype: HTMLUiTableElement;
+        new (): HTMLUiTableElement;
+    };
+    /**
+     * `ui-textarea` is a component for rendering a textarea element.
+     * It allows customization of the textarea's ID, name, value, and other attributes.
+     */
+    interface HTMLUiTextareaElement extends Components.UiTextarea, HTMLStencilElement {
+    }
+    var HTMLUiTextareaElement: {
+        prototype: HTMLUiTextareaElement;
+        new (): HTMLUiTextareaElement;
+    };
     interface HTMLUiTooltipElement extends Components.UiTooltip, HTMLStencilElement {
     }
     var HTMLUiTooltipElement: {
@@ -311,16 +543,22 @@ declare global {
         new (): HTMLUiYstackElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
         "ui-button": HTMLUiButtonElement;
+        "ui-fieldset": HTMLUiFieldsetElement;
+        "ui-fieldset-option": HTMLUiFieldsetOptionElement;
         "ui-icon": HTMLUiIconElement;
+        "ui-input": HTMLUiInputElement;
+        "ui-label": HTMLUiLabelElement;
         "ui-menu": HTMLUiMenuElement;
         "ui-modal": HTMLUiModalElement;
+        "ui-select": HTMLUiSelectElement;
         "ui-sidebar": HTMLUiSidebarElement;
         "ui-tab": HTMLUiTabElement;
         "ui-tab-context": HTMLUiTabContextElement;
         "ui-tab-list": HTMLUiTabListElement;
         "ui-tab-panel": HTMLUiTabPanelElement;
+        "ui-table": HTMLUiTableElement;
+        "ui-textarea": HTMLUiTextareaElement;
         "ui-tooltip": HTMLUiTooltipElement;
         "ui-typography": HTMLUiTypographyElement;
         "ui-xstack": HTMLUiXstackElement;
@@ -328,20 +566,8 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
-    }
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+
     interface UiButton {
         /**
           * @default false
@@ -393,7 +619,95 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'secondary' | 'danger' | 'ghost';
     }
+    /**
+     * `ui-fieldset` is a component for rendering a fieldset element.
+     * It can be used to group related form controls.
+     */
+    interface UiFieldset {
+    }
+    /**
+     * `ui-fieldset-option` is a component for rendering options within a fieldset.
+     * It can be used to create radio buttons or checkboxes with labels.
+     */
+    interface UiFieldsetOption {
+        /**
+          * Whether the input is checked by default.
+         */
+        "checked"?: boolean;
+        /**
+          * The label text for the input.
+         */
+        "label": string;
+        /**
+          * The name of the input, used to group radio buttons.
+         */
+        "name": string;
+        "required"?: boolean;
+        /**
+          * The type of input, either 'radio' or 'checkbox'. Defaults to 'radio'.
+          * @default 'radio'
+         */
+        "type"?: 'radio' | 'checkbox';
+        /**
+          * The value of the input, which is submitted with the form.
+         */
+        "value": string;
+    }
     interface UiIcon {
+    }
+    interface UiInput {
+        /**
+          * Autocomplete attribute for the input field
+         */
+        "autocomplete"?: string;
+        /**
+          * If the input is disabled
+         */
+        "disabled"?: boolean;
+        /**
+          * The ID of the input field
+         */
+        "fieldId"?: string;
+        /**
+          * The name of the input field
+         */
+        "name"?: string;
+        /**
+          * Placeholder text for the input field
+         */
+        "placeholder"?: string;
+        /**
+          * If the input is read-only
+         */
+        "readOnly"?: boolean;
+        /**
+          * If the input is required
+         */
+        "required"?: boolean;
+        /**
+          * The type of the input field
+          * @default 'text'
+         */
+        "type"?: HTMLInputElement['type'];
+        /**
+          * The value of the input field
+         */
+        "value"?: string;
+    }
+    /**
+     * `ui-label` is a component for rendering label elements.
+     * It can render as a paragraph, label, or legend element.
+     */
+    interface UiLabel {
+        /**
+          * The HTML element to render as. Can be 'p', 'label', or 'legend'.
+          * @default 'label'
+         */
+        "as"?: 'p' | 'label' | 'legend';
+        /**
+          * The `for` attribute for the label element. This is only applicable when `as` is 'label'.
+         */
+        "htmlFor"?: string;
     }
     interface UiMenu {
         /**
@@ -434,6 +748,20 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * `ui-select` is a component for rendering a select dropdown.
+     * It allows customization of the select element's ID and name.
+     */
+    interface UiSelect {
+        /**
+          * The ID of the select element
+         */
+        "fieldId"?: string;
+        /**
+          * The name of the select element
+         */
+        "name"?: string;
+    }
+    /**
      * `ui-sidebar` is a component for rendering a sidebar navigation.
      * It supports toggling open/closed state and displaying a list of items.
      */
@@ -462,6 +790,88 @@ declare namespace LocalJSX {
     interface UiTabList {
     }
     interface UiTabPanel {
+        "value"?: string;
+    }
+    /**
+     * `ui-table` is a component for rendering a table with customizable columns and rows.
+     * It supports various cell types including text, links, buttons, inputs, and selects.
+     */
+    interface UiTable {
+        /**
+          * An array of column definitions for the table. Each column is defined by a label and an optional alignment. Alignement can be 'left', 'center', or 'right'.
+          * @default []
+         */
+        "columns"?: UITableColumn[];
+        /**
+          * Maximum height of the table. This can be set to a specific value like '400px' or '100%'.
+          * @default '100%'
+         */
+        "maxHeight"?: CSSStyleDeclaration['maxHeight'];
+        /**
+          * Optional properties to control the table's appearance. These include maxWidth, maxHeight, and overflow styles.
+          * @default '100%'
+         */
+        "maxWidth"?: CSSStyleDeclaration['maxWidth'];
+        /**
+          * Overflow style for the table. Can be set to 'auto', 'scroll', or 'hidden'.
+          * @default 'auto'
+         */
+        "overflow"?: CSSStyleDeclaration['overflow'];
+        /**
+          * An array of row data for the table. Each row is an array of cells Each cell can by a text, link, button, input & select element.
+          * @default []
+         */
+        "rows"?: UITableRow[];
+        /**
+          * @default false
+         */
+        "stickyHeader"?: boolean;
+    }
+    /**
+     * `ui-textarea` is a component for rendering a textarea element.
+     * It allows customization of the textarea's ID, name, value, and other attributes.
+     */
+    interface UiTextarea {
+        /**
+          * Whether the textarea is disabled, preventing user interaction.
+         */
+        "disabled"?: boolean;
+        /**
+          * The ID of the textarea, used for form submission and accessibility.
+         */
+        "fieldId"?: string;
+        /**
+          * Maximum number of characters allowed in the textarea.
+         */
+        "maxlength"?: number;
+        /**
+          * Minimum number of characters required in the textarea.
+         */
+        "minlength"?: number;
+        /**
+          * Additional properties for the textarea element.
+         */
+        "name"?: string;
+        /**
+          * Placeholder text displayed when the textarea is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Whether the textarea is read-only, preventing user input but allowing selection.
+         */
+        "readOnly"?: boolean;
+        /**
+          * Whether the textarea is required for form submission.
+         */
+        "required"?: boolean;
+        /**
+          * Number of rows in the textarea, controlling its height.
+         */
+        "rows"?: number;
+        /**
+          * The value of the textarea, used for form submission.
+         */
+        "value"?: string;
     }
     interface UiTooltip {
         "content"?: string;
@@ -481,11 +891,6 @@ declare namespace LocalJSX {
     interface UiYstack {
     }
 
-    interface MyComponentAttributes {
-        "first": string;
-        "middle": string;
-        "last": string;
-    }
     interface UiButtonAttributes {
         "variant": 'primary' | 'secondary' | 'danger' | 'ghost';
         "size": 'small' | 'medium' | 'large';
@@ -503,6 +908,29 @@ declare namespace LocalJSX {
         "ariaHaspopup": string;
         "ariaPressed": boolean;
     }
+    interface UiFieldsetOptionAttributes {
+        "type": 'radio' | 'checkbox';
+        "name": string;
+        "value": string;
+        "label": string;
+        "checked": boolean;
+        "required": boolean;
+    }
+    interface UiInputAttributes {
+        "fieldId": string;
+        "name": string;
+        "type": HTMLInputElement['type'];
+        "value": string;
+        "disabled": boolean;
+        "readOnly": boolean;
+        "required": boolean;
+        "placeholder": string;
+        "autocomplete": string;
+    }
+    interface UiLabelAttributes {
+        "as": 'p' | 'label' | 'legend';
+        "htmlFor": string;
+    }
     interface UiMenuAttributes {
         "open": boolean;
     }
@@ -515,6 +943,10 @@ declare namespace LocalJSX {
         "outsideClick": boolean;
         "hasFooter": boolean;
     }
+    interface UiSelectAttributes {
+        "fieldId": string;
+        "name": string;
+    }
     interface UiSidebarAttributes {
         "open": boolean;
     }
@@ -525,6 +957,27 @@ declare namespace LocalJSX {
     interface UiTabContextAttributes {
         "value": string;
     }
+    interface UiTabPanelAttributes {
+        "value": string;
+    }
+    interface UiTableAttributes {
+        "maxWidth": CSSStyleDeclaration['maxWidth'];
+        "maxHeight": CSSStyleDeclaration['maxHeight'];
+        "overflow": CSSStyleDeclaration['overflow'];
+        "stickyHeader": boolean;
+    }
+    interface UiTextareaAttributes {
+        "fieldId": string;
+        "name": string;
+        "value": string;
+        "disabled": boolean;
+        "readOnly": boolean;
+        "required": boolean;
+        "placeholder": string;
+        "maxlength": number;
+        "minlength": number;
+        "rows": number;
+    }
     interface UiTooltipAttributes {
         "content": string;
         "placement": 'top' | 'bottom' | 'left' | 'right';
@@ -534,16 +987,22 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
-        "my-component": Omit<MyComponent, keyof MyComponentAttributes> & { [K in keyof MyComponent & keyof MyComponentAttributes]?: MyComponent[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `attr:${K}`]?: MyComponentAttributes[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `prop:${K}`]?: MyComponent[K] };
         "ui-button": Omit<UiButton, keyof UiButtonAttributes> & { [K in keyof UiButton & keyof UiButtonAttributes]?: UiButton[K] } & { [K in keyof UiButton & keyof UiButtonAttributes as `attr:${K}`]?: UiButtonAttributes[K] } & { [K in keyof UiButton & keyof UiButtonAttributes as `prop:${K}`]?: UiButton[K] };
+        "ui-fieldset": UiFieldset;
+        "ui-fieldset-option": Omit<UiFieldsetOption, keyof UiFieldsetOptionAttributes> & { [K in keyof UiFieldsetOption & keyof UiFieldsetOptionAttributes]?: UiFieldsetOption[K] } & { [K in keyof UiFieldsetOption & keyof UiFieldsetOptionAttributes as `attr:${K}`]?: UiFieldsetOptionAttributes[K] } & { [K in keyof UiFieldsetOption & keyof UiFieldsetOptionAttributes as `prop:${K}`]?: UiFieldsetOption[K] } & OneOf<"name", UiFieldsetOption["name"], UiFieldsetOptionAttributes["name"]> & OneOf<"value", UiFieldsetOption["value"], UiFieldsetOptionAttributes["value"]> & OneOf<"label", UiFieldsetOption["label"], UiFieldsetOptionAttributes["label"]>;
         "ui-icon": UiIcon;
+        "ui-input": Omit<UiInput, keyof UiInputAttributes> & { [K in keyof UiInput & keyof UiInputAttributes]?: UiInput[K] } & { [K in keyof UiInput & keyof UiInputAttributes as `attr:${K}`]?: UiInputAttributes[K] } & { [K in keyof UiInput & keyof UiInputAttributes as `prop:${K}`]?: UiInput[K] };
+        "ui-label": Omit<UiLabel, keyof UiLabelAttributes> & { [K in keyof UiLabel & keyof UiLabelAttributes]?: UiLabel[K] } & { [K in keyof UiLabel & keyof UiLabelAttributes as `attr:${K}`]?: UiLabelAttributes[K] } & { [K in keyof UiLabel & keyof UiLabelAttributes as `prop:${K}`]?: UiLabel[K] };
         "ui-menu": Omit<UiMenu, keyof UiMenuAttributes> & { [K in keyof UiMenu & keyof UiMenuAttributes]?: UiMenu[K] } & { [K in keyof UiMenu & keyof UiMenuAttributes as `attr:${K}`]?: UiMenuAttributes[K] } & { [K in keyof UiMenu & keyof UiMenuAttributes as `prop:${K}`]?: UiMenu[K] };
         "ui-modal": Omit<UiModal, keyof UiModalAttributes> & { [K in keyof UiModal & keyof UiModalAttributes]?: UiModal[K] } & { [K in keyof UiModal & keyof UiModalAttributes as `attr:${K}`]?: UiModalAttributes[K] } & { [K in keyof UiModal & keyof UiModalAttributes as `prop:${K}`]?: UiModal[K] };
+        "ui-select": Omit<UiSelect, keyof UiSelectAttributes> & { [K in keyof UiSelect & keyof UiSelectAttributes]?: UiSelect[K] } & { [K in keyof UiSelect & keyof UiSelectAttributes as `attr:${K}`]?: UiSelectAttributes[K] } & { [K in keyof UiSelect & keyof UiSelectAttributes as `prop:${K}`]?: UiSelect[K] };
         "ui-sidebar": Omit<UiSidebar, keyof UiSidebarAttributes> & { [K in keyof UiSidebar & keyof UiSidebarAttributes]?: UiSidebar[K] } & { [K in keyof UiSidebar & keyof UiSidebarAttributes as `attr:${K}`]?: UiSidebarAttributes[K] } & { [K in keyof UiSidebar & keyof UiSidebarAttributes as `prop:${K}`]?: UiSidebar[K] };
         "ui-tab": Omit<UiTab, keyof UiTabAttributes> & { [K in keyof UiTab & keyof UiTabAttributes]?: UiTab[K] } & { [K in keyof UiTab & keyof UiTabAttributes as `attr:${K}`]?: UiTabAttributes[K] } & { [K in keyof UiTab & keyof UiTabAttributes as `prop:${K}`]?: UiTab[K] };
         "ui-tab-context": Omit<UiTabContext, keyof UiTabContextAttributes> & { [K in keyof UiTabContext & keyof UiTabContextAttributes]?: UiTabContext[K] } & { [K in keyof UiTabContext & keyof UiTabContextAttributes as `attr:${K}`]?: UiTabContextAttributes[K] } & { [K in keyof UiTabContext & keyof UiTabContextAttributes as `prop:${K}`]?: UiTabContext[K] };
         "ui-tab-list": UiTabList;
-        "ui-tab-panel": UiTabPanel;
+        "ui-tab-panel": Omit<UiTabPanel, keyof UiTabPanelAttributes> & { [K in keyof UiTabPanel & keyof UiTabPanelAttributes]?: UiTabPanel[K] } & { [K in keyof UiTabPanel & keyof UiTabPanelAttributes as `attr:${K}`]?: UiTabPanelAttributes[K] } & { [K in keyof UiTabPanel & keyof UiTabPanelAttributes as `prop:${K}`]?: UiTabPanel[K] };
+        "ui-table": Omit<UiTable, keyof UiTableAttributes> & { [K in keyof UiTable & keyof UiTableAttributes]?: UiTable[K] } & { [K in keyof UiTable & keyof UiTableAttributes as `attr:${K}`]?: UiTableAttributes[K] } & { [K in keyof UiTable & keyof UiTableAttributes as `prop:${K}`]?: UiTable[K] };
+        "ui-textarea": Omit<UiTextarea, keyof UiTextareaAttributes> & { [K in keyof UiTextarea & keyof UiTextareaAttributes]?: UiTextarea[K] } & { [K in keyof UiTextarea & keyof UiTextareaAttributes as `attr:${K}`]?: UiTextareaAttributes[K] } & { [K in keyof UiTextarea & keyof UiTextareaAttributes as `prop:${K}`]?: UiTextarea[K] };
         "ui-tooltip": Omit<UiTooltip, keyof UiTooltipAttributes> & { [K in keyof UiTooltip & keyof UiTooltipAttributes]?: UiTooltip[K] } & { [K in keyof UiTooltip & keyof UiTooltipAttributes as `attr:${K}`]?: UiTooltipAttributes[K] } & { [K in keyof UiTooltip & keyof UiTooltipAttributes as `prop:${K}`]?: UiTooltip[K] };
         "ui-typography": Omit<UiTypography, keyof UiTypographyAttributes> & { [K in keyof UiTypography & keyof UiTypographyAttributes]?: UiTypography[K] } & { [K in keyof UiTypography & keyof UiTypographyAttributes as `attr:${K}`]?: UiTypographyAttributes[K] } & { [K in keyof UiTypography & keyof UiTypographyAttributes as `prop:${K}`]?: UiTypography[K] };
         "ui-xstack": UiXstack;
@@ -554,11 +1013,31 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.IntrinsicElements["my-component"] & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
             "ui-button": LocalJSX.IntrinsicElements["ui-button"] & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
+            /**
+             * `ui-fieldset` is a component for rendering a fieldset element.
+             * It can be used to group related form controls.
+             */
+            "ui-fieldset": LocalJSX.IntrinsicElements["ui-fieldset"] & JSXBase.HTMLAttributes<HTMLUiFieldsetElement>;
+            /**
+             * `ui-fieldset-option` is a component for rendering options within a fieldset.
+             * It can be used to create radio buttons or checkboxes with labels.
+             */
+            "ui-fieldset-option": LocalJSX.IntrinsicElements["ui-fieldset-option"] & JSXBase.HTMLAttributes<HTMLUiFieldsetOptionElement>;
             "ui-icon": LocalJSX.IntrinsicElements["ui-icon"] & JSXBase.HTMLAttributes<HTMLUiIconElement>;
+            "ui-input": LocalJSX.IntrinsicElements["ui-input"] & JSXBase.HTMLAttributes<HTMLUiInputElement>;
+            /**
+             * `ui-label` is a component for rendering label elements.
+             * It can render as a paragraph, label, or legend element.
+             */
+            "ui-label": LocalJSX.IntrinsicElements["ui-label"] & JSXBase.HTMLAttributes<HTMLUiLabelElement>;
             "ui-menu": LocalJSX.IntrinsicElements["ui-menu"] & JSXBase.HTMLAttributes<HTMLUiMenuElement>;
             "ui-modal": LocalJSX.IntrinsicElements["ui-modal"] & JSXBase.HTMLAttributes<HTMLUiModalElement>;
+            /**
+             * `ui-select` is a component for rendering a select dropdown.
+             * It allows customization of the select element's ID and name.
+             */
+            "ui-select": LocalJSX.IntrinsicElements["ui-select"] & JSXBase.HTMLAttributes<HTMLUiSelectElement>;
             /**
              * `ui-sidebar` is a component for rendering a sidebar navigation.
              * It supports toggling open/closed state and displaying a list of items.
@@ -568,6 +1047,16 @@ declare module "@stencil/core" {
             "ui-tab-context": LocalJSX.IntrinsicElements["ui-tab-context"] & JSXBase.HTMLAttributes<HTMLUiTabContextElement>;
             "ui-tab-list": LocalJSX.IntrinsicElements["ui-tab-list"] & JSXBase.HTMLAttributes<HTMLUiTabListElement>;
             "ui-tab-panel": LocalJSX.IntrinsicElements["ui-tab-panel"] & JSXBase.HTMLAttributes<HTMLUiTabPanelElement>;
+            /**
+             * `ui-table` is a component for rendering a table with customizable columns and rows.
+             * It supports various cell types including text, links, buttons, inputs, and selects.
+             */
+            "ui-table": LocalJSX.IntrinsicElements["ui-table"] & JSXBase.HTMLAttributes<HTMLUiTableElement>;
+            /**
+             * `ui-textarea` is a component for rendering a textarea element.
+             * It allows customization of the textarea's ID, name, value, and other attributes.
+             */
+            "ui-textarea": LocalJSX.IntrinsicElements["ui-textarea"] & JSXBase.HTMLAttributes<HTMLUiTextareaElement>;
             "ui-tooltip": LocalJSX.IntrinsicElements["ui-tooltip"] & JSXBase.HTMLAttributes<HTMLUiTooltipElement>;
             "ui-typography": LocalJSX.IntrinsicElements["ui-typography"] & JSXBase.HTMLAttributes<HTMLUiTypographyElement>;
             "ui-xstack": LocalJSX.IntrinsicElements["ui-xstack"] & JSXBase.HTMLAttributes<HTMLUiXstackElement>;

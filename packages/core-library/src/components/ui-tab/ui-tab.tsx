@@ -3,10 +3,14 @@ import { Component, Element, Event, EventEmitter, h, Prop, State } from '@stenci
 @Component({
   tag: 'ui-tab',
   styleUrl: 'ui-tab.scss',
-  shadow: true,
+  shadow: false,
 })
 export class UITab {
   @Element() host?: HTMLUiTabElement;
+  private context?: HTMLUiTabContextElement | null = null;
+  private observer?: MutationObserver | undefined;
+
+
   @Prop({ reflect: true, mutable: true }) value?: string;
   @Prop() label?: string;
 
@@ -15,8 +19,6 @@ export class UITab {
 
   @Event() tabChange!: EventEmitter<{ value: string }>;
 
-  private context?: HTMLUiTabContextElement | null = null;
-  private observer?: MutationObserver | undefined;
 
   componentWillLoad() {
     this.context = this.host?.closest('ui-tab-context');
@@ -53,7 +55,7 @@ export class UITab {
     }
   }
 
-  private onClick(event: MouseEvent) {
+  private onClick() {
     if (this.value !== undefined) {
       this.updateContextValue(this.value);
       this.tabChange.emit({ value: this.value })
@@ -62,7 +64,6 @@ export class UITab {
 
   render() {
     const isActive = this.contextValue === this.value;
-
     return (
       <button
         role="tab"

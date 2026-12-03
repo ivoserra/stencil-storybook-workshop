@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Prop, Event, h, Watch, Method, State } from '@stencil/core';
+import { Component, EventEmitter, Prop, Event, h, Watch, Method } from '@stencil/core';
 
 @Component({
   tag: 'ui-modal',

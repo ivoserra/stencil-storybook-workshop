@@ -7,10 +7,18 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type           | Default     |
-| -------- | --------- | ----------- | -------------- | ----------- |
-| `data`   | --        |             | `UIMenuItem[]` | `[]`        |
-| `open`   | `open`    |             | `boolean`      | `undefined` |
+| Property   | Attribute | Description | Type                        | Default |
+| ---------- | --------- | ----------- | --------------------------- | ------- |
+| `data`     | --        |             | `UIMenuItem[]`              | `[]`    |
+| `open`     | `open`    |             | `boolean`                   | `false` |
+| `position` | --        |             | `{ x: number; y: number; }` | `null`  |
+
+
+## Events
+
+| Event   | Description | Type                |
+| ------- | ----------- | ------------------- |
+| `close` |             | `CustomEvent<void>` |
 
 
 ## Slots

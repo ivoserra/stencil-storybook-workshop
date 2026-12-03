@@ -14,7 +14,8 @@
     "jsx": "react",
     "jsxFactory": "h",
     "jsxFragmentFactory": "h.Fragment",
-    "types": ["@stencil/vitest/globals"]
+    "types": ["@stencil/vitest/globals"],
+    "skipLibCheck": true
   },
   "include": ["src"],
   "exclude": ["node_modules"]
