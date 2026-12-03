@@ -9,13 +9,6 @@ import type { JSX } from 'core-library';
 
 
 
-export const MyComponent: StencilVueComponent<JSX.MyComponent> = /*@__PURE__*/ defineContainer<JSX.MyComponent>('my-component', undefined, [
-  'first',
-  'middle',
-  'last'
-]);
-
-
 export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineContainer<JSX.UiButton>('ui-button', undefined, [
   'variant',
   'size',
@@ -38,7 +31,39 @@ export const UiButton: StencilVueComponent<JSX.UiButton> = /*@__PURE__*/ defineC
 ]);
 
 
+export const UiFieldset: StencilVueComponent<JSX.UiFieldset> = /*@__PURE__*/ defineContainer<JSX.UiFieldset>('ui-fieldset', undefined);
+
+
+export const UiFieldsetOption: StencilVueComponent<JSX.UiFieldsetOption> = /*@__PURE__*/ defineContainer<JSX.UiFieldsetOption>('ui-fieldset-option', undefined, [
+  'type',
+  'name',
+  'value',
+  'label',
+  'checked',
+  'required'
+]);
+
+
 export const UiIcon: StencilVueComponent<JSX.UiIcon> = /*@__PURE__*/ defineContainer<JSX.UiIcon>('ui-icon', undefined);
+
+
+export const UiInput: StencilVueComponent<JSX.UiInput> = /*@__PURE__*/ defineContainer<JSX.UiInput>('ui-input', undefined, [
+  'fieldId',
+  'name',
+  'type',
+  'value',
+  'disabled',
+  'readOnly',
+  'required',
+  'placeholder',
+  'autocomplete'
+]);
+
+
+export const UiLabel: StencilVueComponent<JSX.UiLabel> = /*@__PURE__*/ defineContainer<JSX.UiLabel>('ui-label', undefined, [
+  'as',
+  'htmlFor'
+]);
 
 
 export const UiMenu: StencilVueComponent<JSX.UiMenu> = /*@__PURE__*/ defineContainer<JSX.UiMenu>('ui-menu', undefined, [
@@ -67,6 +92,12 @@ export const UiModal: StencilVueComponent<JSX.UiModal> = /*@__PURE__*/ defineCon
 ]);
 
 
+export const UiSelect: StencilVueComponent<JSX.UiSelect> = /*@__PURE__*/ defineContainer<JSX.UiSelect>('ui-select', undefined, [
+  'fieldId',
+  'name'
+]);
+
+
 export const UiSidebar: StencilVueComponent<JSX.UiSidebar> = /*@__PURE__*/ defineContainer<JSX.UiSidebar>('ui-sidebar', undefined, [
   'open',
   'items'
@@ -90,7 +121,33 @@ export const UiTabContext: StencilVueComponent<JSX.UiTabContext> = /*@__PURE__*/
 export const UiTabList: StencilVueComponent<JSX.UiTabList> = /*@__PURE__*/ defineContainer<JSX.UiTabList>('ui-tab-list', undefined);
 
 
-export const UiTabPanel: StencilVueComponent<JSX.UiTabPanel> = /*@__PURE__*/ defineContainer<JSX.UiTabPanel>('ui-tab-panel', undefined);
+export const UiTabPanel: StencilVueComponent<JSX.UiTabPanel> = /*@__PURE__*/ defineContainer<JSX.UiTabPanel>('ui-tab-panel', undefined, [
+  'value'
+]);
+
+
+export const UiTable: StencilVueComponent<JSX.UiTable> = /*@__PURE__*/ defineContainer<JSX.UiTable>('ui-table', undefined, [
+  'columns',
+  'rows',
+  'maxWidth',
+  'maxHeight',
+  'overflow',
+  'stickyHeader'
+]);
+
+
+export const UiTextarea: StencilVueComponent<JSX.UiTextarea> = /*@__PURE__*/ defineContainer<JSX.UiTextarea>('ui-textarea', undefined, [
+  'fieldId',
+  'name',
+  'value',
+  'disabled',
+  'readOnly',
+  'required',
+  'placeholder',
+  'maxlength',
+  'minlength',
+  'rows'
+]);
 
 
 export const UiTooltip: StencilVueComponent<JSX.UiTooltip> = /*@__PURE__*/ defineContainer<JSX.UiTooltip>('ui-tooltip', undefined, [

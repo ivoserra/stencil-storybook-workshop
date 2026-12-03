@@ -10,33 +10,28 @@
 import React from 'react';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import type { Components } from 'core-library/dist/components';
-import { MyComponent as MyComponentElement, defineCustomElement as defineMyComponent } from 'core-library/dist/components/my-component.js';
 import { UiButton as UiButtonElement, defineCustomElement as defineUiButton } from 'core-library/dist/components/ui-button.js';
+import { UiFieldset as UiFieldsetElement, defineCustomElement as defineUiFieldset } from 'core-library/dist/components/ui-fieldset.js';
+import { UiFieldsetOption as UiFieldsetOptionElement, defineCustomElement as defineUiFieldsetOption } from 'core-library/dist/components/ui-fieldset-option.js';
 import { UiIcon as UiIconElement, defineCustomElement as defineUiIcon } from 'core-library/dist/components/ui-icon.js';
+import { UiInput as UiInputElement, defineCustomElement as defineUiInput } from 'core-library/dist/components/ui-input.js';
+import { UiLabel as UiLabelElement, defineCustomElement as defineUiLabel } from 'core-library/dist/components/ui-label.js';
 import { UiMenu as UiMenuElement, defineCustomElement as defineUiMenu } from 'core-library/dist/components/ui-menu.js';
 import { UiModal as UiModalElement, defineCustomElement as defineUiModal } from 'core-library/dist/components/ui-modal.js';
+import { UiSelect as UiSelectElement, defineCustomElement as defineUiSelect } from 'core-library/dist/components/ui-select.js';
 import { UiSidebar as UiSidebarElement, defineCustomElement as defineUiSidebar } from 'core-library/dist/components/ui-sidebar.js';
 import { UiTab as UiTabElement, defineCustomElement as defineUiTab } from 'core-library/dist/components/ui-tab.js';
 import { UiTabContext as UiTabContextElement, defineCustomElement as defineUiTabContext } from 'core-library/dist/components/ui-tab-context.js';
 import { UiTabList as UiTabListElement, defineCustomElement as defineUiTabList } from 'core-library/dist/components/ui-tab-list.js';
 import { UiTabPanel as UiTabPanelElement, defineCustomElement as defineUiTabPanel } from 'core-library/dist/components/ui-tab-panel.js';
+import { UiTable as UiTableElement, defineCustomElement as defineUiTable } from 'core-library/dist/components/ui-table.js';
+import { UiTextarea as UiTextareaElement, defineCustomElement as defineUiTextarea } from 'core-library/dist/components/ui-textarea.js';
 import { UiTooltip as UiTooltipElement, defineCustomElement as defineUiTooltip } from 'core-library/dist/components/ui-tooltip.js';
 import { UiTypography as UiTypographyElement, defineCustomElement as defineUiTypography } from 'core-library/dist/components/ui-typography.js';
 import { UiXstack as UiXstackElement, defineCustomElement as defineUiXstack } from 'core-library/dist/components/ui-xstack.js';
 import { UiYstack as UiYstackElement, defineCustomElement as defineUiYstack } from 'core-library/dist/components/ui-ystack.js';
 import type { UiButtonCustomEvent, UiMenuCustomEvent, UiModalCustomEvent, UiTabCustomEvent } from 'core-library';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
-
-export type MyComponentEvents = NonNullable<unknown>;
-
-export const MyComponent: StencilReactComponent<MyComponentElement, MyComponentEvents, Components.MyComponent> = /*@__PURE__*/ createComponent<MyComponentElement, MyComponentEvents, Components.MyComponent>({
-    tagName: 'my-component',
-    elementClass: MyComponentElement,
-    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
-    react: React,
-    events: {} as MyComponentEvents,
-    defineCustomElement: defineMyComponent,
-});
 
 export type UiButtonEvents = {
   onButtonClick: EventName<UiButtonCustomEvent<MouseEvent>>
@@ -53,6 +48,28 @@ export const UiButton: StencilReactComponent<UiButtonElement, UiButtonEvents, Co
     defineCustomElement: defineUiButton,
 });
 
+export type UiFieldsetEvents = NonNullable<unknown>;
+
+export const UiFieldset: StencilReactComponent<UiFieldsetElement, UiFieldsetEvents, Components.UiFieldset> = /*@__PURE__*/ createComponent<UiFieldsetElement, UiFieldsetEvents, Components.UiFieldset>({
+    tagName: 'ui-fieldset',
+    elementClass: UiFieldsetElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiFieldsetEvents,
+    defineCustomElement: defineUiFieldset,
+});
+
+export type UiFieldsetOptionEvents = NonNullable<unknown>;
+
+export const UiFieldsetOption: StencilReactComponent<UiFieldsetOptionElement, UiFieldsetOptionEvents, Components.UiFieldsetOption, 'name' | 'value' | 'label'> = /*@__PURE__*/ createComponent<UiFieldsetOptionElement, UiFieldsetOptionEvents, Components.UiFieldsetOption, 'name' | 'value' | 'label'>({
+    tagName: 'ui-fieldset-option',
+    elementClass: UiFieldsetOptionElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiFieldsetOptionEvents,
+    defineCustomElement: defineUiFieldsetOption,
+});
+
 export type UiIconEvents = NonNullable<unknown>;
 
 export const UiIcon: StencilReactComponent<UiIconElement, UiIconEvents, Components.UiIcon> = /*@__PURE__*/ createComponent<UiIconElement, UiIconEvents, Components.UiIcon>({
@@ -62,6 +79,28 @@ export const UiIcon: StencilReactComponent<UiIconElement, UiIconEvents, Componen
     react: React,
     events: {} as UiIconEvents,
     defineCustomElement: defineUiIcon,
+});
+
+export type UiInputEvents = NonNullable<unknown>;
+
+export const UiInput: StencilReactComponent<UiInputElement, UiInputEvents, Components.UiInput> = /*@__PURE__*/ createComponent<UiInputElement, UiInputEvents, Components.UiInput>({
+    tagName: 'ui-input',
+    elementClass: UiInputElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiInputEvents,
+    defineCustomElement: defineUiInput,
+});
+
+export type UiLabelEvents = NonNullable<unknown>;
+
+export const UiLabel: StencilReactComponent<UiLabelElement, UiLabelEvents, Components.UiLabel> = /*@__PURE__*/ createComponent<UiLabelElement, UiLabelEvents, Components.UiLabel>({
+    tagName: 'ui-label',
+    elementClass: UiLabelElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiLabelEvents,
+    defineCustomElement: defineUiLabel,
 });
 
 export type UiMenuEvents = {
@@ -94,6 +133,17 @@ export const UiModal: StencilReactComponent<UiModalElement, UiModalEvents, Compo
       onOpenChange: 'openChange'
     } as UiModalEvents,
     defineCustomElement: defineUiModal,
+});
+
+export type UiSelectEvents = NonNullable<unknown>;
+
+export const UiSelect: StencilReactComponent<UiSelectElement, UiSelectEvents, Components.UiSelect> = /*@__PURE__*/ createComponent<UiSelectElement, UiSelectEvents, Components.UiSelect>({
+    tagName: 'ui-select',
+    elementClass: UiSelectElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiSelectEvents,
+    defineCustomElement: defineUiSelect,
 });
 
 export type UiSidebarEvents = NonNullable<unknown>;
@@ -153,6 +203,28 @@ export const UiTabPanel: StencilReactComponent<UiTabPanelElement, UiTabPanelEven
     react: React,
     events: {} as UiTabPanelEvents,
     defineCustomElement: defineUiTabPanel,
+});
+
+export type UiTableEvents = NonNullable<unknown>;
+
+export const UiTable: StencilReactComponent<UiTableElement, UiTableEvents, Components.UiTable> = /*@__PURE__*/ createComponent<UiTableElement, UiTableEvents, Components.UiTable>({
+    tagName: 'ui-table',
+    elementClass: UiTableElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiTableEvents,
+    defineCustomElement: defineUiTable,
+});
+
+export type UiTextareaEvents = NonNullable<unknown>;
+
+export const UiTextarea: StencilReactComponent<UiTextareaElement, UiTextareaEvents, Components.UiTextarea> = /*@__PURE__*/ createComponent<UiTextareaElement, UiTextareaEvents, Components.UiTextarea>({
+    tagName: 'ui-textarea',
+    elementClass: UiTextareaElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as UiTextareaEvents,
+    defineCustomElement: defineUiTextarea,
 });
 
 export type UiTooltipEvents = NonNullable<unknown>;

@@ -11,6 +11,14 @@ A learning project following a Udemy workshop focused on building reusable Web C
 - Tooltips and UI interactions
 - React and Angular integration (future exploration)
 
+
+## ARIA test accessability
+
+
+## tests
+Testing with JEST AND PLAYWRIGHT
+
+
 ## Purpose
 
 Explore component architecture, reusable UI patterns, and cross-framework compatibility.
