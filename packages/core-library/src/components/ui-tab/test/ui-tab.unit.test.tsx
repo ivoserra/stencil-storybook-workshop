@@ -1,4 +1,5 @@
-import { h, render } from '@stencil/vitest';
+import { render } from '@stencil/vitest';
+import { h } from '@stencil/core';
 import { describe, it, expect, vi } from 'vitest';
 import '../ui-tab-context';
 import '../ui-tab-list';
@@ -15,7 +16,7 @@ global.MutationObserver = class {
 } as unknown as typeof MutationObserver;
 
 describe('Tabs Component', () => {
-/*   it('should register tab components', () => {
+  /*   it('should register tab components', () => {
     expect(customElements.get('ui-tab-context')).toBeDefined();
     expect(customElements.get('ui-tab-list')).toBeDefined();
     expect(customElements.get('ui-tab')).toBeDefined();

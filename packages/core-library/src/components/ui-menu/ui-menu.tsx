@@ -1,7 +1,5 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, Watch, h } from '@stencil/core';
-
 import { computePosition, flip, offset, shift, autoUpdate } from '@floating-ui/dom';
-
+import { Component, Element, Event, EventEmitter, Host, Prop, Watch, h } from '@stencil/core';
 import { UIMenuItem } from './ui-menu.types';
 
 @Component({
@@ -12,21 +10,21 @@ import { UIMenuItem } from './ui-menu.types';
 export class UIMenu {
   @Element() host!: HTMLElement;
 
+  private menuRef?: HTMLUListElement;
+  private autoUpdateCleanUp?: () => void;
+
   @Prop({ mutable: true, reflect: true }) open = false;
   @Prop() data: UIMenuItem[] = [];
   @Prop() position: { x: number; y: number } | null = null;
 
-  @Event() close?: EventEmitter<void>;
-
-  private menuRef?: HTMLUListElement;
-  private cleanup?: () => void;
+  @Event() close!: EventEmitter<void>;
 
   componentDidLoad() {
     this.updateMenu();
   }
 
   disconnectedCallback() {
-    this.cleanup?.();
+    this.cleanup();
   }
 
   @Watch('open')
@@ -39,6 +37,11 @@ export class UIMenu {
     } else {
       this.hide();
     }
+  }
+
+  private cleanup() {
+    this.autoUpdateCleanUp?.();
+    this.autoUpdateCleanUp = undefined;
   }
 
   private async positionMenu() {
@@ -74,24 +77,23 @@ export class UIMenu {
       this.menuRef.showPopover();
     }
 
-    this.cleanup?.();
+    this.cleanup();
 
-    this.cleanup = autoUpdate(this.host, this.menuRef, () => void this.positionMenu());
+    this.autoUpdateCleanUp = autoUpdate(this.host, this.menuRef, () => void this.positionMenu());
   }
 
   private hide() {
     if (!this.menuRef) return;
+
     const wasOpen = this.menuRef.matches(':popover-open');
 
     if (wasOpen) {
       this.menuRef.hidePopover();
-      this.close?.emit();
+      this.close.emit();
     }
 
     this.menuRef.style.display = 'none';
-
-    this.cleanup?.();
-    this.cleanup = undefined;
+    this.cleanup();
   }
 
   private onItemClick(event: MouseEvent, item: UIMenuItem) {
@@ -103,7 +105,7 @@ export class UIMenu {
     return (
       <li role="none" id={item.id}>
         <button type="button" role="menuitem" onClick={(event: MouseEvent) => this.onItemClick(event, item)}>
-          {item.icon && <ui-icon name={item.icon}></ui-icon>}
+          {item.icon && <ui-icon name={item.icon} />}
           {item.label}
         </button>
       </li>
@@ -114,7 +116,6 @@ export class UIMenu {
     return (
       <Host>
         <slot />
-
         <ul ref={el => (this.menuRef = el)} popover="auto" role="menu">
           {this.data?.map(item => this.renderItem(item))}
         </ul>

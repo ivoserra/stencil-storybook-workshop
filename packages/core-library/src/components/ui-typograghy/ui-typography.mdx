@@ -1,15 +1,9 @@
-
-import {
-  Meta,
-  Canvas,
-  Controls,
-  Markdown,
-} from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
 
 import * as UITypography from './ui-typography.stories';
 import README from './readme.md?raw';
 
-import {TypographyShowcase } from '../../../.storybook/blocks/TypographyShowcase';
+import { TypographyShowcase } from '../../../.storybook/blocks/TypographyShowcase';
 
 <Meta of={UITypography} />
 
@@ -28,9 +22,7 @@ import {TypographyShowcase } from '../../../.storybook/blocks/TypographyShowcase
 Use the typography component like this:
 
 ```html
-<ui-typography variant="h1">
-  Hello World
-</ui-typography>
+<ui-typography variant="h1"> Hello World </ui-typography>
 ```
 
-<TypographyShowcase/>
+<TypographyShowcase />

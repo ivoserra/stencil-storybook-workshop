@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { h } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { UIMenu } from '../ui-menu';
@@ -16,31 +17,31 @@ describe('Menu Component', () => {
                 id: 'item1',
                 label: 'Item 1',
                 icon: 'notification',
-                onClick: () => console.log('Item 1 clicked'),
+                onClick: jest.fn(),
               },
               {
                 id: 'item2',
                 label: 'Item 2',
                 icon: 'settings',
-                onClick: () => console.log('Item 2 clicked'),
+                onClick: jest.fn(),
               },
               {
                 id: 'item3',
                 label: 'Item 3',
                 icon: 'delete',
-                onClick: () => console.log('Item 3 clicked'),
+                onClick: jest.fn(),
               },
               {
                 id: 'item4',
                 label: 'Item 4',
                 icon: 'edit',
-                onClick: () => console.log('Item 4 clicked'),
+                onClick: jest.fn(),
               },
               {
                 id: 'item5',
                 label: 'Item 5',
                 icon: 'menu',
-                onClick: () => console.log('Item 5 clicked'),
+                onClick: jest.fn(),
               },
             ]
           }
@@ -51,23 +52,24 @@ describe('Menu Component', () => {
     });
   }
 
-  describe('When Clicking on a trigger', () => {
+  describe('When clicking on a trigger', () => {
     it('should toggle the menu visibility', async () => {
       const { root, rootInstance, waitForChanges } = await renderMenu();
 
-      if (!root) {
-        throw new Error('Tabs root element was not found');
-      }
-
-      if (!root?.shadowRoot) {
-        throw new Error('Tabs root element was not found');
+      if (!root || !root.shadowRoot) {
+        throw new Error('Menu root element was not found');
       }
 
       const list = root.shadowRoot.querySelector('ul[role="menu"]') as HTMLUListElement;
+
       expect(list.style.display).toBe('none');
 
       const button = root.querySelector('#trigger') as HTMLButtonElement;
-      button.addEventListener('click', () => (rootInstance.open = true));
+
+      button.addEventListener('click', () => {
+        rootInstance.open = true;
+      });
+
       button.click();
 
       await waitForChanges();
@@ -78,7 +80,7 @@ describe('Menu Component', () => {
 
   describe('When clicking on the first option', () => {
     it('should call the onClick handler for Item 1 and close menu', async () => {
-      const onClickMock = vi.fn();
+      const onClickMock = jest.fn();
 
       const { root, waitForChanges } = await renderMenu([
         {
@@ -90,19 +92,20 @@ describe('Menu Component', () => {
       ]);
 
       if (!root) {
-        throw new Error('Tabs root element was not found');
+        throw new Error('Menu root element was not found');
       }
 
       const button = root.querySelector('#trigger') as HTMLButtonElement;
+
       button.click();
 
       await waitForChanges();
 
-      if (!root?.shadowRoot) {
-        throw new Error('Tabs root element was not found');
+      if (!root.shadowRoot) {
+        throw new Error('Menu shadow root was not found');
       }
 
-      const item = root?.shadowRoot.querySelector('li[role="menuitem"] button') as HTMLLIElement;
+      const item = root.shadowRoot.querySelector('li[role="menuitem"] button') as HTMLButtonElement;
 
       item.click();
 
@@ -111,6 +114,7 @@ describe('Menu Component', () => {
       expect(onClickMock).toHaveBeenCalled();
 
       const list = root.shadowRoot.querySelector('ul[role="menu"]') as HTMLUListElement;
+
       expect(list.style.display).toBe('none');
     });
   });

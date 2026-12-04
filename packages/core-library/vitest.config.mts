@@ -15,6 +15,7 @@ export default defineVitestConfig({
           globals: true,
           include: ['src/**/*.unit.test.{ts,tsx}'],
           environment: 'stencil',
+          setupFiles: [],
         },
       },
       // Component browser tests - real browser via Playwright
