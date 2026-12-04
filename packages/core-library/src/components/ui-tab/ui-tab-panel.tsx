@@ -31,7 +31,7 @@ export class UITabPanel {
     }
   }
 
-  disconnectCallback() {
+  disconnectedCallback() {
     if (this.observer) {
       this.observer?.disconnect();
       this.observer = undefined;
@@ -42,7 +42,7 @@ export class UITabPanel {
     this.contextValue = this.context?.getAttribute('value') || '';
   }
 
-/*   private updateContextValue(newValue: string) {
+  /*   private updateContextValue(newValue: string) {
     if (this.context) {
       this.context.setAttribute('value', newValue);
     }
@@ -55,8 +55,10 @@ export class UITabPanel {
         role="tabpanel"
         id={`tabpanel-${this.contextId}-${this.value}`}
         aria-labelledby={`tab-${this.contextId}-${this.value}`}
-        aria-hidden={!isActive}
+        aria-hidden={isActive ? 'false' : 'true'}
         hidden={!isActive}
+        tabIndex={0}
+        class={{ active: isActive }}
       >
         <slot />
       </div>

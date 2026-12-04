@@ -42,14 +42,22 @@
   "scripts": {
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
-    "test": "stencil-test --prod",
-    "test:watch": "stencil-test --prod --watch",
+    "test": "stencil-test --spec",
+    "test:watch": "stencil-test --spec --watchAll",
+    "test:jest": "stencil-test --spec",
+    "test:jest:watch": "stencil-test --spec --watch",
+    "test:vitest": "vitest run",
+    "test:vitest:watch": "vitest",
+    "test:e2e": "npx playwright test",
+    "test:e2e:ui": "npx playwright test --ui",
     "generate": "stencil generate",
     "storybook:dev": "npm run build && storybook dev -p 6006",
-    "build-storybook:build": "npm run build && storybook build"
+    "storybook:build": "npm run build && storybook build"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@stencil/core": "^4.27.1 || ^5.0.0-0",
+    "@stencil/playwright": "^0.4.3",
     "@stencil/react-output-target": "^1.8.1",
     "@stencil/vitest": "^1.8.3",
     "@stencil/vue-output-target": "^0.15.0",

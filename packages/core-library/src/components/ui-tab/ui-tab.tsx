@@ -34,7 +34,7 @@ export class UITab {
     }
   }
 
-  disconnectCallback() {
+  disconnectedCallback() {
     if (this.observer) {
       this.observer?.disconnect();
       this.observer = undefined;
@@ -64,7 +64,7 @@ export class UITab {
       <button
         role="tab"
         id={`tab-${this.contextId}-${this.value}`}
-        aria-selected={isActive}
+        aria-selected={isActive ? 'true' : 'false'}
         aria-controls={`tabpanel-${this.contextId}-${this.value}`}
         class={{ active: isActive }}
         onClick={this.onClick.bind(this)}
