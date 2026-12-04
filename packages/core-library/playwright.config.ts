@@ -16,6 +16,7 @@ export default createConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
+  reporter:[['html', {open: 'always'}]],
 
   retries: 1,
 });

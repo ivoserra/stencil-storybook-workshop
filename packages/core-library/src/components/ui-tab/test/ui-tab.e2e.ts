@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
+import AxeBuilder from '@axe-core/playwright';
 
 const PAGE = '/components/ui-tab/test/ui-tab.e2e.html';
 
@@ -7,6 +8,16 @@ test.describe('Tabs Component', () => {
   test.describe('Given a value 1 to the tab context', () => {
     test('should show Tab 1 and its panel as active', async ({ page }) => {
       await page.goto(PAGE);
+
+      // accessibility
+      await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .disableRules(['landmark-one-main', 'page-has-heading-one', 'region'])
+        .analyze()
+        .then(({ violations }) => expect(violations).toEqual([]));
+
+
+      await expect(page).toHaveScreenshot();
 
       const tab1 = page.getByRole('tab', { name: 'Tab 1' });
       const tab2 = page.getByRole('tab', { name: 'Tab 2' });
