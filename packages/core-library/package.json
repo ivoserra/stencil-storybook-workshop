@@ -57,8 +57,12 @@
     "@storybook/html-vite": "^11.0.1",
     "@storybook/web-components": "^11.0.1",
     "@storybook/web-components-vite": "^11.0.1",
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.13.5",
     "@vitest/browser-playwright": "^4.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-node": "^30.5.2",
+    "jest-stencil-runner": "^0.0.20",
     "playwright": "^1.52.0",
     "storybook": "^11.0.1",
     "vitest": "^4.0.0"

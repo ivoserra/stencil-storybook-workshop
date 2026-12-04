@@ -13,6 +13,7 @@ function getAbsolutePath(value: string) {
 }
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  staticDirs: [{ from: '../www/build/core-library.css', to: '/core-library.css' }],
   addons: [getAbsolutePath('@storybook/addon-docs'), getAbsolutePath('@storybook/addon-a11y')],
   framework: getAbsolutePath('@storybook/web-components-vite'),
 };

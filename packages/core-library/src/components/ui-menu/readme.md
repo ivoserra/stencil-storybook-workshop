@@ -28,6 +28,19 @@
 |      | The default slot |
 
 
+## Dependencies
+
+### Depends on
+
+- [ui-icon](../ui-icon)
+
+### Graph
+```mermaid
+graph TD;
+  ui-menu --> ui-icon
+  style ui-menu fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

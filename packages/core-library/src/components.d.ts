@@ -16,8 +16,12 @@ export { UIMenuItem } from "./components/ui-menu/ui-menu.types";
 export { UISidebarItem } from "./components/ui-sidebar/ui-sidebar.types";
 export { UITableColumn, UITableRow } from "./components/ui-table/ui-table.types";
 export namespace Components {
+    /**
+     * `ui-button` is a component for rendering buttons with different styles and icons.
+     */
     interface UiButton {
         /**
+          * Whether the button is active. Defaults to false.
           * @default false
          */
         "active": boolean;
@@ -32,21 +36,31 @@ export namespace Components {
         "ariaExpanded"?: boolean;
         "ariaHaspopup"?: boolean | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
         /**
+          * Aria section.
           * @default ''
          */
         "ariaLabel"?: string;
         "ariaPressed"?: boolean;
         /**
+          * Whether the button is disabled. Defaults to false.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * The name of the icon to render inside the button on the left side. If provided, the button will render an `ui-icon` icon.
+         */
         "iconName"?: UIIcon['name'];
         /**
+          * The position of the icon to render inside the button. Defaults to 'left'.
           * @default 'left'
          */
         "iconPosition": 'left' | 'right';
+        /**
+          * Label for the button.
+         */
         "label"?: string;
         /**
+          * Whether the button is in loading state. Defaults to false.
           * @default false
          */
         "loading": boolean;
@@ -55,10 +69,12 @@ export namespace Components {
          */
         "size": 'small' | 'medium' | 'large';
         /**
+          * The type of the button. Can be 'button', 'submit', or 'reset'. Defaults to 'button'.
           * @default 'button'
          */
         "type": 'button' | 'submit' | 'reset';
         /**
+          * The variant of the button. Can be 'primary', 'secondary', or 'tertiary'. Defaults to 'primary'.
           * @default 'primary'
          */
         "variant": 'primary' | 'secondary' | 'danger' | 'ghost';
@@ -361,6 +377,9 @@ declare global {
     interface HTMLUiButtonElementEventMap {
         "buttonClick": MouseEvent;
     }
+    /**
+     * `ui-button` is a component for rendering buttons with different styles and icons.
+     */
     interface HTMLUiButtonElement extends Components.UiButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLUiButtonElementEventMap>(type: K, listener: (this: HTMLUiButtonElement, ev: UiButtonCustomEvent<HTMLUiButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -581,8 +600,12 @@ declare global {
 declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
+    /**
+     * `ui-button` is a component for rendering buttons with different styles and icons.
+     */
     interface UiButton {
         /**
+          * Whether the button is active. Defaults to false.
           * @default false
          */
         "active"?: boolean;
@@ -597,34 +620,49 @@ declare namespace LocalJSX {
         "ariaExpanded"?: boolean;
         "ariaHaspopup"?: boolean | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
         /**
+          * Aria section.
           * @default ''
          */
         "ariaLabel"?: string;
         "ariaPressed"?: boolean;
         /**
+          * Whether the button is disabled. Defaults to false.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * The name of the icon to render inside the button on the left side. If provided, the button will render an `ui-icon` icon.
+         */
         "iconName"?: UIIcon['name'];
         /**
+          * The position of the icon to render inside the button. Defaults to 'left'.
           * @default 'left'
          */
         "iconPosition"?: 'left' | 'right';
+        /**
+          * Label for the button.
+         */
         "label"?: string;
         /**
+          * Whether the button is in loading state. Defaults to false.
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * The click event of the button.
+         */
         "onButtonClick"?: (event: UiButtonCustomEvent<MouseEvent>) => void;
         /**
           * @default 'medium'
          */
         "size"?: 'small' | 'medium' | 'large';
         /**
+          * The type of the button. Can be 'button', 'submit', or 'reset'. Defaults to 'button'.
           * @default 'button'
          */
         "type"?: 'button' | 'submit' | 'reset';
         /**
+          * The variant of the button. Can be 'primary', 'secondary', or 'tertiary'. Defaults to 'primary'.
           * @default 'primary'
          */
         "variant"?: 'primary' | 'secondary' | 'danger' | 'ghost';
@@ -1034,6 +1072,9 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * `ui-button` is a component for rendering buttons with different styles and icons.
+             */
             "ui-button": LocalJSX.IntrinsicElements["ui-button"] & JSXBase.HTMLAttributes<HTMLUiButtonElement>;
             /**
              * `ui-fieldset` is a component for rendering a fieldset element.

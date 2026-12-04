@@ -103,7 +103,7 @@ export class UIMenu {
     return (
       <li role="none" id={item.id}>
         <button type="button" role="menuitem" onClick={(event: MouseEvent) => this.onItemClick(event, item)}>
-          {item.icon && <span>{item.icon}</span>}
+          {item.icon && <ui-icon name={item.icon}></ui-icon>}
           {item.label}
         </button>
       </li>

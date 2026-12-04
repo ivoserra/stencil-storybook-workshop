@@ -22,12 +22,14 @@ It supports various icon names defined in the icons object.
 ### Used by
 
  - [ui-button](../ui-button)
+ - [ui-menu](../ui-menu)
  - [ui-sidebar](../ui-sidebar)
 
 ### Graph
 ```mermaid
 graph TD;
   ui-button --> ui-icon
+  ui-menu --> ui-icon
   ui-sidebar --> ui-icon
   style ui-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```

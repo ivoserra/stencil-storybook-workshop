@@ -27,9 +27,16 @@
       fill: var(--ui-label-color);
     }
 
-    &.tertiary {
-      background-color: transparent;
+    &.danger {
+      background-color: var(--ui-color-error);
       border: var(--ui-border-small) solid transparent;
+      color: white;
+      fill: white;
+    }
+
+    &.ghost {
+      background-color: transparent;
+      border: var(--ui-border-small) solid var(--ui-accent-color) !important;
       color: var(--ui-label-color);
       fill: var(--ui-label-color);
     }

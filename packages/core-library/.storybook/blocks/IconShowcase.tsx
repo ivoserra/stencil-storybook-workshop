@@ -1,5 +1,4 @@
 import React from 'react';
-import { h } from '@stencil/core';
 import docs from '../../docs/docs.json';
 
 export function IconShowcase() {

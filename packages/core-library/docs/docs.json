@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T18:04:17",
+  "timestamp": "2026-12-04T10:42:12",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.3",
@@ -11,7 +11,7 @@
       "encapsulation": "shadow",
       "tag": "ui-button",
       "readme": "# ui-button\n\n\n",
-      "docs": "",
+      "docs": "`ui-button` is a component for rendering buttons with different styles and icons.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -26,7 +26,7 @@
           "mutable": false,
           "attr": "active",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Whether the button is active.\nDefaults to false.",
           "docsTags": [
             {
               "name": "default",
@@ -179,7 +179,7 @@
           "mutable": false,
           "attr": "aria-label",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Aria section.",
           "docsTags": [
             {
               "name": "default",
@@ -231,7 +231,7 @@
           "mutable": false,
           "attr": "disabled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Whether the button is disabled.\nDefaults to false.",
           "docsTags": [
             {
               "name": "default",
@@ -267,7 +267,7 @@
           "mutable": false,
           "attr": "icon-name",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "The name of the icon to render inside the button on the left side.\nIf provided, the button will render an `ui-icon` icon.",
           "docsTags": [],
           "values": [
             {
@@ -343,7 +343,7 @@
           "mutable": false,
           "attr": "icon-position",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "The position of the icon to render inside the button.\nDefaults to 'left'.",
           "docsTags": [
             {
               "name": "default",
@@ -377,7 +377,7 @@
           "mutable": false,
           "attr": "label",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Label for the button.",
           "docsTags": [],
           "values": [
             {
@@ -400,7 +400,7 @@
           "mutable": false,
           "attr": "loading",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Whether the button is in loading state.\nDefaults to false.",
           "docsTags": [
             {
               "name": "default",
@@ -467,7 +467,7 @@
           "mutable": false,
           "attr": "type",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "The type of the button.\nCan be 'button', 'submit', or 'reset'.\nDefaults to 'button'.",
           "docsTags": [
             {
               "name": "default",
@@ -505,7 +505,7 @@
           "mutable": false,
           "attr": "variant",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "The variant of the button.\nCan be 'primary', 'secondary', or 'tertiary'.\nDefaults to 'primary'.",
           "docsTags": [
             {
               "name": "default",
@@ -555,7 +555,7 @@
           },
           "cancelable": true,
           "composed": true,
-          "docs": "",
+          "docs": "The click event of the button.",
           "docsTags": []
         }
       ],
@@ -891,11 +891,15 @@
       "states": [],
       "dependents": [
         "ui-button",
+        "ui-menu",
         "ui-sidebar"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "ui-button": [
+          "ui-icon"
+        ],
+        "ui-menu": [
           "ui-icon"
         ],
         "ui-sidebar": [
@@ -1371,8 +1375,14 @@
       "parts": [],
       "states": [],
       "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
+      "dependencies": [
+        "ui-icon"
+      ],
+      "dependencyGraph": {
+        "ui-menu": [
+          "ui-icon"
+        ]
+      }
     },
     {
       "filePath": "src/components/ui-modal/ui-modal.tsx",
@@ -2788,7 +2798,7 @@
       "path": "src/components/ui-icon/ui-icon.tsx"
     },
     "src/components/ui-menu/ui-menu.types.ts::UIMenuItem": {
-      "declaration": "export interface UIMenuItem {\n  label: string;\n  id?: string;\n  icon?: string;\n  onClick?: (event: MouseEvent) => void;\n}",
+      "declaration": "export interface UIMenuItem {\n  label: string;\n  id?: string;\n  icon?: IconName;\n  onClick?: (event: MouseEvent) => void;\n}",
       "docstring": "",
       "path": "src/components/ui-menu/ui-menu.types.ts"
     },

@@ -10,7 +10,6 @@ export class UITab {
   private context?: HTMLUiTabContextElement | null = null;
   private observer?: MutationObserver | undefined;
 
-
   @Prop({ reflect: true, mutable: true }) value?: string;
   @Prop() label?: string;
 
@@ -19,11 +18,8 @@ export class UITab {
 
   @Event() tabChange!: EventEmitter<{ value: string }>;
 
-
   componentWillLoad() {
     this.context = this.host?.closest('ui-tab-context');
-
-    console.log('this.context', this.context);
     if (this.context) {
       this.contextId = this.context.getAttribute('data-context-id') || '';
 
@@ -41,7 +37,7 @@ export class UITab {
   disconnectCallback() {
     if (this.observer) {
       this.observer?.disconnect();
-      this.observer = undefined
+      this.observer = undefined;
     }
   }
 
@@ -58,7 +54,7 @@ export class UITab {
   private onClick() {
     if (this.value !== undefined) {
       this.updateContextValue(this.value);
-      this.tabChange.emit({ value: this.value })
+      this.tabChange.emit({ value: this.value });
     }
   }
 

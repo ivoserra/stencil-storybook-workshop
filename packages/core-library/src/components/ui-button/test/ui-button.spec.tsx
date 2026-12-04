@@ -1,6 +1,8 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { UIButton } from '../ui-button';
+import { h } from '@stencil/core';
 import { describe, expect, it } from '@stencil/vitest';
+
 
 describe('ui-button', () => {
   it('renders', async () => {
@@ -17,3 +19,21 @@ describe('ui-button', () => {
     `);
   });
 });
+
+
+// TEMPLATE 
+/* describe('ui-button', () => {
+  it('renders', async () => {
+    const page = await newSpecPage({
+      components: [UIButton],
+      template: <ui-button></ui-button>,
+    });
+    expect(page.root).toEqualHtml(`
+      <ui-button>
+        <mock:shadow-root>
+          <slot></slot>
+        </mock:shadow-root>
+      </ui-button>
+    `);
+  });
+}); */
